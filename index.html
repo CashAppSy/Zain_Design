@@ -85,6 +85,9 @@ try {
    Screens follow the app's design language: stage tokens, .btn, .phone-row,
    .otp, sheets and dialogs. Copy: frames_copy (FigCraft journey v8), EN + AR. */
 .auth{align-items:stretch;justify-content:flex-start;padding:0 24px calc(18px + env(safe-area-inset-bottom));padding-bottom:calc(18px + max(env(safe-area-inset-bottom),18px));text-align:start;overflow-y:auto}
+.screen.auth>*{flex-shrink:0}
+.screen.auth:not(.state)::before,.screen.auth:not(.state)::after{content:"";flex:1 0 0}
+.screen.auth>.auth-top{order:-1}
 .auth-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:50px;margin-top:calc(10px + env(safe-area-inset-top));margin-top:calc(10px + max(env(safe-area-inset-top),28px));flex:0 0 auto}
 .auth-top .sp{flex:1}
 .auth-back{width:42px;height:42px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-brd);
@@ -125,7 +128,7 @@ try {
 .otp6 .otp{width:47px;height:58px;font-size:22px}
 .masked-num{font-weight:800}
 .locktime{font-size:44px;font-weight:800;letter-spacing:.02em;margin-top:8px}
-.auth.state{align-items:center;text-align:center;justify-content:center}
+.auth.state{align-items:center;text-align:center;justify-content:safe center}
 .auth.state .sub{max-width:290px}
 .state-art{width:96px;height:96px;border-radius:50%;background:var(--glass);border:1px solid var(--glass-brd);
   display:flex;align-items:center;justify-content:center;margin-bottom:16px;
@@ -225,7 +228,7 @@ input{caret-color:var(--btn-bg)}
   background:var(--glass);border:1px solid var(--glass-brd);
   backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.16)}
 .ob-art img{width:104px;height:104px;filter:drop-shadow(0 0 14px rgba(255,255,255,.55))}
-.ob-dots{display:flex;gap:8px;justify-content:center;margin:6px 0 2px}
+.ob-dots{display:flex;gap:8px;justify-content:center;margin:6px 0 12px}
 .ob-dots i{width:8px;height:8px;border-radius:99px;background:var(--ink-faint);transition:width .25s ease,background-color .25s ease}
 .ob-dots i.on{width:26px;background:var(--btn-bg)}
 .ob-foot{padding:0 24px calc(28px + env(safe-area-inset-bottom));padding-bottom:calc(28px + max(env(safe-area-inset-bottom),18px));display:flex;flex-direction:column;gap:12px}
@@ -250,7 +253,6 @@ input{caret-color:var(--btn-bg)}
 #scr-login{align-items:center;justify-content:center;padding:0 30px;gap:14px;text-align:center}
 #scr-login>*{max-width:100%}
 #scr-login .btn.block{width:100%}
-#scr-login .logo{width:120px;margin-bottom:6px}
 .phone-row{display:flex;align-items:center;gap:10px;width:100%;max-width:100%;margin-top:8px}
 .phone-row .cc{flex:0 0 auto;min-height:56px;padding:0 16px;border-radius:var(--r-md);
   background:var(--glass);border:1px solid var(--glass-brd);display:flex;align-items:center;
@@ -302,7 +304,7 @@ input{caret-color:var(--btn-bg)}
 /* r4: her/dark tab headers sit directly on the light-pink gradient — white fails, dark maroon passes */
 #stage[data-world="her"][data-theme="dark"] .tabhead .micro,
 #stage[data-world="her"][data-theme="dark"] .tabhead .title{color:#4a1030}
-#home-hero .nm{font-size:24px;font-weight:800;letter-spacing:-.015em}
+#home-hero .nm{font-size:var(--greeting-size,18px);font-weight:800;letter-spacing:-.015em;white-space:nowrap}
 .ubar{margin-top:12px}
 .ubar .lbl{display:flex;justify-content:space-between;font-size:var(--f-cap);font-weight:700;margin-bottom:6px}
 .ubar .lbl .num{color:var(--ink)}
@@ -758,7 +760,6 @@ body.perf-lite #stage[data-theme="dark"]{--glass:rgba(4,30,35,.9);--glass-deep:r
 
 /* hub layout overrides — must follow the original #scr-login rules */
 #scr-login{align-items:stretch;justify-content:flex-start;text-align:start}
-#scr-login .logo{width:72px;margin:2px auto 0}
 #scr-login .auth-top{min-height:44px;margin-top:calc(4px + env(safe-area-inset-top));margin-top:calc(4px + max(env(safe-area-inset-top),28px))}
 #scr-login .auth-links .linklike{min-height:34px}
 
@@ -1505,6 +1506,10 @@ body.perf-lite .uc-anim .uc-slot{animation:none !important}
    ================================================================ */
 .h-idrow{display:flex;align-items:flex-start;gap:14px}
 .h-idmain{flex:1;min-width:0}
+.h-idrow.wide-greeting{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px}
+.h-idrow.wide-greeting .h-idmain{display:contents}
+.h-idrow.wide-greeting .h-bal{grid-area:1 / 2}
+.h-idrow.wide-greeting .nm{grid-column:1 / -1}
 .h-bal{flex:none;text-align:end;display:flex;flex-direction:column;gap:1px;padding-top:3px}
 .h-bal-l{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
 [dir="rtl"] .h-bal-l{letter-spacing:0}
@@ -1734,13 +1739,12 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 .mvp-field-help{font-size:12px;line-height:1.4;color:var(--ink-soft);margin-top:5px}
 #scr-auth-remember .btn{margin-top:12px}
 #scr-auth-remember .hint{margin-top:18px;text-align:center}
-/* Auth layout v169: thumb-zone inputs without changing the visual identity. */
-#scr-login.auth{align-items:stretch;justify-content:flex-start;text-align:start;gap:0;padding:0 26px calc(18px + max(env(safe-area-inset-bottom),18px));overflow-y:auto;overscroll-behavior:contain}
+/* Sign-in uses the shared centered auth layout with full-width fields. */
+#scr-login.auth{gap:0;padding-inline:26px;padding-bottom:calc(18px + max(env(safe-area-inset-bottom),18px));overscroll-behavior:contain}
 #scr-login .auth-top{flex-shrink:0;width:100%}
-#scr-login .logo{width:112px;margin:clamp(56px,11vh,104px) auto 8px;flex:0 0 auto}
 #scr-login h1.title{margin-top:4px}
 #scr-login .body.sub{margin-top:7px;line-height:1.5}
-#scr-login form{margin-top:clamp(25px,5.5vh,55px);width:100%}
+#scr-login form{margin-top:24px;width:100%}
 #scr-login form .fld{margin-top:0}
 #scr-login .auth-links{margin-top:12px}
 #scr-login .btn.block{min-height:52px}
@@ -1748,21 +1752,11 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #scr-login .mvp-field-help,#scr-auth-changenum .mvp-field-help{margin-top:18px}
 .mvp-field-help{font-size:12px;line-height:1.55;color:var(--ink-soft);display:flex;flex-direction:column;gap:7px}
 .mvp-field-help p{margin:0}
-#scr-auth-otp .title{margin-top:clamp(112px,23vh,182px)}
 #scr-auth-otp .otp6{margin-top:23px}
 #scr-auth-otp .btn.block{min-height:52px}
-#scr-auth-remember .logo{width:104px;margin:clamp(78px,17vh,132px) auto 10px}
 #scr-auth-remember .btn.block{min-height:52px}
-#scr-auth-changenum .title{margin-top:clamp(105px,21vh,168px)}
-#scr-auth-changenum form{margin-top:clamp(24px,5vh,44px)}
+#scr-auth-changenum form{margin-top:24px}
 .mvp-otp-contact-hint{font-size:12px;line-height:1.5;color:var(--ink-soft);margin:10px 0 0}
-@media (max-height:670px){
- #scr-login .logo{margin-top:clamp(30px,6vh,62px)}
- #scr-login form{margin-top:22px}
- #scr-auth-otp .title{margin-top:clamp(66px,12vh,100px)}
- #scr-auth-remember .logo{margin-top:clamp(40px,8vh,70px)}
- #scr-auth-changenum .title{margin-top:clamp(65px,13vh,105px)}
-}
 
 #a-otp-cancel{display:none}
 #sh-mvp-otp #scr-auth-otp{display:flex;flex-direction:column;gap:12px}
@@ -1849,18 +1843,17 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 <!-- MVP LOGIN — number + OTP prototype; no backend SMS, header enrichment, or secure device registration -->
 <section id="scr-login" class="screen auth" aria-label="Sign in">
   <div class="auth-top"><span class="sp"></span><div class="langpill" role="group" aria-label="Language"><button data-langpick="en">EN</button><button data-langpick="ar">عربي</button></div></div>
-  <img decoding="async" class="logo" id="login-logo" src="" alt="Zain" width="104">
   <h1 class="title" data-k="a_signin_t">Sign in</h1>
   <p class="body sub" data-k="mvp_signin_sub">Enter a Zain mobile or ADSL number to continue.</p>
   <form id="a-signin-form" novalidate>
     <div class="fld"><label for="a-num" data-k="mvp_number_label">Mobile or ADSL number</label>
-      <div class="phone-row" dir="ltr"><span class="cc num" dir="ltr">+963</span><input id="a-num" class="num" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{3} [0-9]{3} [0-9]{3}" placeholder="944 000 000" data-k-ph="mvp_phone_hint" aria-label="Nine-digit Zain mobile, data or landline number without leading zero" aria-describedby="mvp-login-guidance" dir="ltr" required></div>
+      <div class="phone-row" dir="ltr"><span class="cc num" dir="ltr">+963</span><input id="a-num" class="num" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{3} [0-9]{3} [0-9]{3}" placeholder="944 222 111" data-k-ph="mvp_phone_hint" aria-label="Nine-digit Zain mobile, data or landline number without leading zero" aria-describedby="mvp-login-guidance" dir="ltr" required></div>
       <div class="mvp-field-help" id="mvp-login-guidance">
-        <p data-k="mvp_help_mobile">Mobile: enter 9 digits without the leading 0 (e.g. 944000000).</p>
+        <p data-k="mvp_help_mobile">Mobile: enter 9 digits without the leading 0 (e.g. 944222111).</p>
         <p data-k="mvp_help_landline">ADSL landline: enter 9 digits without the leading 0 (e.g. 115430741).</p>
       </div>
     </div>
-    <p class="aerr" id="a-signin-err" role="alert"><span data-k="mvp_phone_error">Enter 9 digits without the leading 0. Mobile: 944000000 · ADSL: 115430741.</span></p>
+    <p class="aerr" id="a-signin-err" role="alert"><span data-k="mvp_phone_error">Enter 9 digits without the leading 0. Mobile: 944222111 · ADSL: 115430741.</span></p>
     <button class="btn block" id="a-signin-go" type="submit" data-k="a_continue">Continue</button>
   </form>
   <div class="auth-links"><button class="linklike" id="a-help" data-k="a_help_link">Sign-in help</button></div>
@@ -2007,8 +2000,8 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 <section id="scr-auth-otp" class="screen auth" aria-label="Verify your number">
   <div class="auth-top"><button class="auth-back" id="a-otp-back" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="sp"></span><div class="langpill" role="group" aria-label="Language"><button data-langpick="en">EN</button><button data-langpick="ar">عربي</button></div></div>
   <h1 class="title st" id="a-otp-title" data-k="a_otp_t">Verify your number</h1>
-  <p class="body sub"><span id="a-otp-sent-label" data-k="a_otp_s">Enter the 6-digit code sent to</span> <span class="masked-num num" id="a-otp-num" dir="ltr">0944•••000</span></p>
-  <p class="mvp-otp-contact-hint" id="mvp-otp-contact-hint" data-k="mvp_otp_contact_hint" hidden>The code is sent to the contact mobile number registered with the line.</p>
+  <p class="body sub"><span id="a-otp-sent-label" data-k="a_otp_s">Enter the 6-digit code sent to</span> <span class="masked-num num" id="a-otp-num" dir="ltr"></span></p>
+  <p class="mvp-otp-contact-hint" id="mvp-otp-contact-hint" hidden></p>
   <p id="mvp-otp-action-hint" hidden></p><div id="a-otp-live">
     <div class="otp6" dir="ltr">
       <input class="otp num a-otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 1"><input class="otp num a-otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 2"><input class="otp num a-otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 3"><input class="otp num a-otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 4"><input class="otp num a-otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 5"><input class="otp num a-otp-box" maxlength="1" inputmode="numeric" aria-label="Digit 6">
@@ -2033,7 +2026,6 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 <!-- MVP REMEMBER ME — after validated OTP, never a primary account or PIN -->
 <section id="scr-auth-remember" class="screen auth" aria-label="Remember this phone">
   <div class="auth-top"><span class="sp"></span><div class="langpill" role="group" aria-label="Language"><button data-langpick="en">EN</button><button data-langpick="ar">عربي</button></div></div>
-  <img decoding="async" class="logo" id="mvp-remember-logo" src="" alt="Zain" width="104">
   <h1 class="title" data-k="mvp_remember_t">Remember Me</h1>
   <p class="body sub" data-k="mvp_remember_s">Remember this phone to open your Zain dashboard without entering a new code next time. You can sign out at any time.</p>
   <button class="btn block" type="button" id="mvp-remember-yes" data-k="mvp_remember_yes">Remember this phone</button>
@@ -2048,10 +2040,10 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <p class="body sub" data-k="a_change_s">Enter the correct number. We'll send a new code.</p>
   <form id="a-cn-form" novalidate>
     <div class="fld"><label for="a-cn-num" data-k="mvp_number_label">Mobile or ADSL number</label>
-      <div class="phone-row" dir="ltr"><span class="cc num" dir="ltr">+963</span><input id="a-cn-num" class="num" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{3} [0-9]{3} [0-9]{3}" placeholder="944 000 000" data-k-ph="mvp_phone_hint" aria-label="Nine-digit mobile, data or landline number" aria-describedby="mvp-change-guidance" dir="ltr"></div>
-      <div class="mvp-field-help" id="mvp-change-guidance"><p data-k="mvp_help_mobile">Mobile: enter 9 digits without the leading 0 (e.g. 944000000).</p><p data-k="mvp_help_landline">ADSL landline: enter 9 digits without the leading 0 (e.g. 115430741).</p></div>
+      <div class="phone-row" dir="ltr"><span class="cc num" dir="ltr">+963</span><input id="a-cn-num" class="num" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{3} [0-9]{3} [0-9]{3}" placeholder="944 222 111" data-k-ph="mvp_phone_hint" aria-label="Nine-digit mobile, data or landline number" aria-describedby="mvp-change-guidance" dir="ltr"></div>
+      <div class="mvp-field-help" id="mvp-change-guidance"><p data-k="mvp_help_mobile">Mobile: enter 9 digits without the leading 0 (e.g. 944222111).</p><p data-k="mvp_help_landline">ADSL landline: enter 9 digits without the leading 0 (e.g. 115430741).</p></div>
     </div>
-    <p class="aerr" id="a-cn-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg><span data-k="mvp_phone_error">Enter 9 digits without the leading 0. Mobile: 944000000 · ADSL: 115430741.</span></p>
+    <p class="aerr" id="a-cn-err" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg><span data-k="mvp_phone_error">Enter 9 digits without the leading 0. Mobile: 944222111 · ADSL: 115430741.</span></p>
     <button class="btn block" type="submit" data-k="a_update">Update number</button>
   </form>
   <div class="auth-links"><button class="linklike" data-back-to="scr-auth-otp" data-k="a_cancel">Cancel</button></div>
@@ -2241,7 +2233,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
     <section id="tab-home" class="scroll" data-tab="home" aria-label="Home">
       <div class="card" id="home-hero">
         <div class="h-idrow"><div class="h-idmain"><p class="hello" data-k="hello">Your wonderful world</p>
-        <p class="nm" id="home-name">Yaman Nouri</p></div>
+        <p class="nm"><span data-k="mvp_welcome">Welcome</span> <bdi id="home-name"></bdi></p></div>
         <div class="h-bal"><span class="h-bal-l" id="u-bal-l">Available balance</span><span class="h-bal-v"><span id="u-bal-v">18,450</span> <span class="h-bal-u" id="u-bal-u">SYP</span></span></div></div>
         <div class="h-act">
           <button class="btn" id="btn-recharge" data-k="recharge">Recharge</button>
@@ -2479,7 +2471,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   </div>
   <div class="demo-guide">
     <p class="micro" data-k="mvp_guide_heading">Prototype testing</p>
-    <p data-k="mvp_guide_1">Use the number 944000000 and the demonstration code 123456. No SMS or voice call is actually placed.</p>
+    <p data-k="mvp_guide_1">Use the number 944222111 and the demonstration code 123456. No SMS or voice call is actually placed.</p>
     <p data-k="mvp_guide_2">The code expires after 3 minutes. You can request another after 30 seconds; 5 incorrect attempts lock sign-in for 15 minutes.</p>
     <p data-k="mvp_guide_3">After a correct code, choose whether to remember this device. Sign out removes that choice and requires a new code.</p>
     <p><button class="linklike" id="a-g-offline" data-k="a_g_offline">Preview: You're offline</button> · <button class="linklike" id="a-g-session" data-k="a_g_session">Preview: Session expired</button></p>
@@ -2547,8 +2539,10 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <div class="grab" aria-hidden="true"></div>
   <p class="st" id="sh-prof-t" data-k="prof_t">Edit profile</p>
   <form id="prof-form">
-    <div class="fld"><label for="prof-in-name" data-k="mvp_first_name">First name</label><input class="in" id="prof-in-name" autocomplete="given-name" maxlength="60"></div>
-    <div class="fld"><label for="prof-in-family" data-k="mvp_family_name">Last name</label><input class="in" id="prof-in-family" autocomplete="family-name" maxlength="60"></div>
+    <div class="fld"><label for="prof-in-name" data-k="mvp_first_name">First name</label><input class="in" id="prof-in-name" autocomplete="given-name" maxlength="10" aria-describedby="prof-name-limit"></div>
+    <div class="fld"><label for="prof-in-family" data-k="mvp_family_name">Last name</label><input class="in" id="prof-in-family" autocomplete="family-name" maxlength="10" aria-describedby="prof-name-limit"></div>
+    <p class="mvp-field-help" id="prof-name-limit" data-k="mvp_name_limit">Up to 10 characters per name.</p>
+    <p class="aerr" id="prof-name-error" role="alert"><span data-k="mvp_name_limit">Up to 10 characters per name.</span></p>
     <div class="fld"><label for="prof-in-email" data-k="mvp_email">Email</label><input class="in" id="prof-in-email" type="email" autocomplete="email" maxlength="254" dir="ltr"></div>
     <p class="mvp-field-help" id="prof-email-status"></p>
     <div class="srow">
@@ -2560,7 +2554,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 
 <div class="sheet" id="sh-mvp-devices" role="dialog" aria-modal="true" aria-labelledby="mvp-devices-title">
   <div class="grab" aria-hidden="true"></div>
-  <p class="st" id="mvp-devices-title" data-k="mvp_devices">Sessions and trusted devices</p>
+  <p class="st" id="mvp-devices-title" data-k="mvp_devices">Sessions and logged in devices</p>
   <p class="sd" id="mvp-device-limit" hidden data-k="mvp_device_limit">Remove a remembered device before remembering this one.</p>
   <p class="micro" id="mvp-current-session-title" data-k="mvp_current_session">Current session</p>
   <div class="mvp-device-row" id="mvp-current-session"></div>
@@ -2702,7 +2696,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
     <label class="micro" for="addline-num" data-k="mvp_number_label">Mobile or ADSL number</label>
     <div class="phone-row" dir="ltr">
       <span class="cc num">+963</span>
-      <input id="addline-num" class="num" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{3} [0-9]{3} [0-9]{3}" placeholder="944 000 000" data-k-ph="mvp_phone_hint" aria-describedby="addline-hint addline-err" dir="ltr" required>
+      <input id="addline-num" class="num" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="[0-9]{3} [0-9]{3} [0-9]{3}" placeholder="944 222 111" data-k-ph="mvp_phone_hint" aria-describedby="addline-hint addline-err" dir="ltr" required>
     </div>
     <p class="mvp-field-help" id="addline-hint" data-k="mvp_nine_digits">Enter 9 digits after +963, without the leading 0.</p>
     <p class="aerr" id="addline-err" role="alert"><span></span></p>
@@ -6216,7 +6210,6 @@ const B4_SERVICES = [
   "link": null
  }
 ];
-const B4_SECTIONS = ["Just for you", "Recommended", "All bundles", "Plans", "Add-ons"];
 
 /* The v4 catalogue is SHARED across all worlds (no per-world catalogue).
    Every world key points at the same B4 array, so BUNDLES[S.world] is
@@ -6226,8 +6219,8 @@ const BUNDLES = { consumer: B4, business: B4, vip: B4, her: B4 };
 
 Object.assign(I18N.en, {
 b_daily:"Daily",b_weekly:"Weekly",b_monthly:"Monthly",
-b_just:"Just for you",b_recommended:"Recommended",
-b_allbundles:"All bundles",b_sec_plan:"Plans",b_sec_addon:"Add-ons",b_finder:"Find your bundle",
+b_just:"Just for you",
+b_sec_combo:"Combo",b_sec_data:"Data",b_sec_roaming:"Roaming",b_finder:"Find your bundle",
 b_finder_s:"Tell us what you need, see bundles that fit.",b_results:"Results",b_best_first:"Best match first",
 b_empty:"No bundles here yet",
 b_empty_hint:"Try another validity or clear the offers filter.",
@@ -6251,8 +6244,8 @@ f_try_band:"Try {band} ({n})",f_from_usage:"Start from my current usage",f_empty
 });
 Object.assign(I18N.ar, {
 b_daily:"يومي",b_weekly:"أسبوعي",b_monthly:"شهري",
-b_just:"مخصّص لك",b_recommended:"موصى بها",
-b_allbundles:"كل الباقات",b_sec_plan:"الخطط",b_sec_addon:"الباقات الإضافية",b_finder:"اعثر على باقتك",
+b_just:"مخصّص لك",
+b_sec_combo:"الباقات الشاملة",b_sec_data:"البيانات",b_sec_roaming:"التجوال",b_finder:"اعثر على باقتك",
 b_finder_s:"أخبرنا بما تحتاجه، وشاهد الباقات المناسبة لك.",b_results:"النتائج",b_best_first:"الأنسب أولاً",
 b_empty:"لا توجد باقات هنا بعد",
 b_empty_hint:"جرّب صلاحية أخرى أو ألغِ فلتر العروض.",
@@ -6398,9 +6391,9 @@ function syncLogos() {
   const src = tone === 'BLACK' ? 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNy40LjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iWmFpbl9Mb2dvX0JsYWNrIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiDQoJIHk9IjBweCIgdmlld0JveD0iMCAwIDg0MS44OSA1OTUuMjgiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDg0MS44OSA1OTUuMjg7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxwYXRoIGQ9Ik01NjEuOTQsMzU5LjA0di04MS40NWMwLTYuMzUtMS42OC0xMC42NC00LjgtMTMuOGMtMy4zNC0zLjM4LTguMjctNS4yMS0xNC4yLTUuMjFjLTAuNDUsMC0xLjAzLDAtMS40NiwwLjA2djgxLjQ1DQoJYzAsNi4zLDEuNjYsMTAuNjIsNC44LDEzLjc3YzMuMywzLjM2LDguMjcsNS4yMiwxNC4xNiw1LjIyQzU2MC45LDM1OS4wOCw1NjEuNDUsMzU5LjA4LDU2MS45NCwzNTkuMDRMNTYxLjk0LDM1OS4wNHoNCgkgTTU2My44MSwyMzguODZjMC02LjY1LTUuNDItMTIuMDYtMTIuMS0xMi4wNmMtNi42NywwLTEyLjA5LDUuNDEtMTIuMDksMTIuMDZjMCw2LjcsNS40MiwxMi4xMywxMi4wOSwxMi4xMw0KCUM1NTguMzksMjUwLjk5LDU2My44MSwyNDUuNTUsNTYzLjgxLDIzOC44Nkw1NjMuODEsMjM4Ljg2eiBNNTAyLjQ4LDMxOS41N3YyMC41MmMwLDYuMywxLjY2LDEwLjYyLDQuODIsMTMuNzcNCgljMy4zMSwzLjM2LDguMyw1LjIyLDE0LjE5LDUuMjJjMC40OCwwLDEuMDEsMCwxLjQ5LTAuMDR2LTQzLjc2YzAtMTguODMtNS4xMy0zMS41LTE0LjI3LTQxLjM2Yy05LjQxLTEwLjEyLTIzLjQ5LTE1Ljk4LTM5Ljc4LTE1Ljk4DQoJYy0zMS4yNywwLTUyLjkzLDIyLjg5LTUyLjkzLDUyLjcxYzAsMjkuMywyMC4wNiw0OC44NSw0Ni4wOCw0OC44NWMyMC4wNiwwLDMyLjExLTExLjkzLDMyLjExLTI1LjkyYzAtNS4yMi0xLjY0LTEwLjgyLTUuMjEtMTYuMTQNCgljLTIuODksMTUuMDQtMTEuMjEsMjMuMzEtMjQuNiwyMy4zMWMtMTQuMywwLTI2Ljg4LTEwLjg1LTI2Ljg4LTMwLjYyYzAtMTkuNDQsMTIuNjEtMzIuNzMsMzEuNS0zMi43M2M5LjQ2LDAsMTcuMDYsMy4zLDIyLjgxLDguOTUNCglDNDk4LjU0LDI5My4wNiw1MDIuNDgsMzAzLjMzLDUwMi40OCwzMTkuNTdMNTAyLjQ4LDMxOS41N3ogTTY2Mi4zNSwzMzIuMTRjLTAuMjMsMC0wLjQyLTAuMTMtMC42Mi0wLjM5DQoJYy0xNC42OS0xOS4xMy00MS42Ny01NC4zOS00Ny41Mi02Mi4wOWMtNi4xOS04LjA1LTExLjAzLTEwLjctMTcuNDMtMTAuN2MtNC43MywwLTguNTUsMS43NC0xMS4xOCw0LjUzDQoJYy0yLjk0LDMuMTQtNC40MSw4LTQuNDEsMTMuNTJ2NjMuMDhjMCw2LjMsMS42MywxMC42Miw0LjgsMTMuNzdjMy4zMywzLjM2LDguMDgsNS4yMiwxMy44NCw1LjIyYzAuNDUsMCwwLjc1LDAsMS4xNi0wLjA0di03Mi4zMg0KCWMwLTAuNTIsMC4yMy0wLjgxLDAuNTgtMC44MWMwLjI2LDAsMC40MiwwLjEyLDAuNjIsMC40MmM4LjYyLDExLjIxLDQxLjMyLDUzLjk3LDQ3LjU4LDYyLjAxYzYuMTksOC4wNCwxMS4wMSwxMC43NSwxNy4zNywxMC43NQ0KCWM0Ljc2LDAsOC41OS0xLjcyLDExLjE5LTQuNWMyLjkyLTMuMTUsNC40Mi03Ljk1LDQuNDItMTMuNTJ2LTYzLjFjMC02LjMtMS42OC0xMC42My00LjgyLTEzLjgyYy0zLjM0LTMuMzMtOC4wNS01LjE4LTEzLjg3LTUuMTgNCgljLTAuNCwwLTAuNzEsMC0xLjE0LDAuMDN2NzIuMzdDNjYyLjkzLDMzMS44OCw2NjIuNjksMzMyLjE0LDY2Mi4zNSwzMzIuMTRMNjYyLjM1LDMzMi4xNHogTTM0MC4yMSwzMzkuNjkNCgljLTAuODEsMC0xLjI3LTAuMjctMS4yNy0wLjgxYzAtMC4yOSwwLjIzLTAuNjUsMC42OS0xLjAxYzYuMjktNS4wOSw0Ny45LTM4LjY2LDU0LjI1LTQzLjg4YzExLjAzLTguODgsMTMuMzUtMTMuMjIsMTMuMzUtMTkuNTINCgljMC0zLjkzLTEuODQtNy43Mi00LjYxLTEwLjA0Yy0zLjM0LTIuODMtOC4zMy00LjM3LTE2LjQtNC4zN2gtNzAuODhjMCwwLjM1LDAsMC43NSwwLDEuMTNjMCwzLjY3LDAuOCw3LjY3LDIuNjIsMTAuMw0KCWMyLjg2LDQuMTEsOC4yNyw2LjQ4LDE1LjU4LDYuNDhoNDYuNTJjMC44MiwwLDEuMjcsMC4yNSwxLjI3LDAuNjdjMCwwLjM2LTAuMiwwLjYxLTAuNzIsMWMtNi41OCw1LjM0LTQ0Ljk5LDM2LjMzLTU0LjU3LDQzLjk4DQoJYy0xMS4wNiw4Ljg4LTEzLjI2LDEzLjMtMTMuMjYsMTkuNmMwLDMuOTEsMS44NSw3LjY5LDQuNjMsOS45OWMzLjM0LDIuODUsOC4zNCw0LjQxLDE2LjQ0LDQuNDFoNzQuMTNjMC0wLjMsMC0wLjQ4LDAtMC43MQ0KCWMwLTUuMjYtMS40OS05Ljc5LTQuNjQtMTIuNjVjLTMuNjItMy4zNC04LjMtNC41Ni0xNy4wOC00LjU2SDM0MC4yMUwzNDAuMjEsMzM5LjY5eiIvPg0KPHBhdGggZD0iTTI2Ni4zLDI3OS41N2MwLTExLjgtOS4wOC0yMC43NC0yMi4wNC0xOS43NGMtMjcuNSwyLjExLTMxLjA1LDMzLjM5LTEzLjE1LDM1LjM5YzE4LjcxLDIuMDksMjUuNDEtMTcuNywyNS43Ny0xOC44MQ0KCWMwLTAuMDEsMC4wMi0wLjAxLDAuMDIsMGMwLjA0LDEuMzQsMS4wNCwyOC41Ny0yNi43MywyOC41N2MtMTQuNDMsMC0yMS44Ni0xMS43OS0yMS44Ni0yMi4wMWMwLTE1LjE1LDE0Ljc0LTMwLjIyLDM1LjUzLTMxLjAyDQoJYzExLjY1LTAuNDUsMTkuMzIsMi4zLDI1LjMzLDguMzFjMTIuMjUsMTIuMjUsOC43MiwzNS4yMi0xLjE5LDQ2LjU2Yy0xNS43NCwxOC0zNy44NiwyMi41OC01OC40NywxMy4zNHMtMjgtMzYtMTUuNTEtNTguMzkNCgljNC41OS04LjIzLDIxLjI4LTI2LjU4LDQ5Ljk1LTI2LjU4YzM2LjQsMCw1NC44NiwyNS44LDUxLjUzLDU2LjExYy0yLjU1LDIzLjIyLTE2LjY2LDQwLjA1LTIzLjIsNDcuMTUNCgljLTI4LjczLDMxLjIzLTcwLjk2LDM3LjQ1LTk3LjU2LDIxLjIxYy0xNC42NC04Ljk0LTIzLjE2LTI0Ljk4LTIxLjI3LTQzLjE0YzEuNjIsMTMuMTEsOC4xNiwyNC40NiwxOS4wNCwzMS44Nw0KCWMyMS43NSwxNC44Myw1OC4xMSwxNi44Nyw4NC40LTEyLjA0Yy0yNi40MiwxOS43My01Ny4yOCwxOS40NC03OC4zNiw1LjdjLTE5LjM0LTEyLjYtMjQuNjYtMzcuNzUtMTUuMTktNjIuNjMNCgljLTQuNzUsMjIuMTgsMi44OCw0Mi43NCwxOS42Niw1My40NmMyNi4xNSwxNi43LDY0LjI0LDcuMSw4OC4yNC0xOS44YzguMTgtOS4xNywxMi44Ny0yMS41MywxMi43Mi0zMi44MQ0KCWMtMC4yNS0xOC44MS0xMy4zNi0zNS43LTM5LjgzLTM1LjdjLTI3LjE3LDAtNDUuODMsMjEtNDUuODMsMzguNDhjMCwxOS40LDEzLjMyLDMwLjQ4LDMwLjY5LDMwLjQ4DQoJQzI0Ni4xNywzMTMuNTQsMjY2LjMsMzAyLjcsMjY2LjMsMjc5LjU3eiIvPg0KPC9zdmc+DQo=' : 'data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyNy40LjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iWmFpbl9Mb2dvX0JsYWNrIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB4PSIwcHgiDQoJIHk9IjBweCIgdmlld0JveD0iMCAwIDg0MS44OSA1OTUuMjgiIHN0eWxlPSJlbmFibGUtYmFja2dyb3VuZDpuZXcgMCAwIDg0MS44OSA1OTUuMjg7IiB4bWw6c3BhY2U9InByZXNlcnZlIj4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+DQoJLnN0MHtmaWxsOiNGRkZGRkY7fQ0KPC9zdHlsZT4NCjxnPg0KCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik01NjEuOTQsMzU5LjA0di04MS40NWMwLTYuMzUtMS42OC0xMC42NC00LjgtMTMuOGMtMy4zNC0zLjM4LTguMjctNS4yMS0xNC4yLTUuMjFjLTAuNDUsMC0xLjAzLDAtMS40NiwwLjA2DQoJCXY4MS40NWMwLDYuMywxLjY2LDEwLjYyLDQuOCwxMy43N2MzLjMsMy4zNiw4LjI3LDUuMjIsMTQuMTYsNS4yMkM1NjAuOSwzNTkuMDgsNTYxLjQ1LDM1OS4wOCw1NjEuOTQsMzU5LjA0TDU2MS45NCwzNTkuMDR6DQoJCSBNNTYzLjgxLDIzOC44NmMwLTYuNjUtNS40Mi0xMi4wNi0xMi4xLTEyLjA2Yy02LjY3LDAtMTIuMDksNS40MS0xMi4wOSwxMi4wNmMwLDYuNyw1LjQyLDEyLjEzLDEyLjA5LDEyLjEzDQoJCUM1NTguMzksMjUwLjk5LDU2My44MSwyNDUuNTUsNTYzLjgxLDIzOC44Nkw1NjMuODEsMjM4Ljg2eiBNNTAyLjQ4LDMxOS41N3YyMC41MmMwLDYuMywxLjY2LDEwLjYyLDQuODIsMTMuNzcNCgkJYzMuMzEsMy4zNiw4LjMsNS4yMiwxNC4xOSw1LjIyYzAuNDgsMCwxLjAxLDAsMS40OS0wLjA0di00My43NmMwLTE4LjgzLTUuMTMtMzEuNS0xNC4yNy00MS4zNg0KCQljLTkuNDEtMTAuMTItMjMuNDktMTUuOTgtMzkuNzgtMTUuOThjLTMxLjI3LDAtNTIuOTMsMjIuODktNTIuOTMsNTIuNzFjMCwyOS4zLDIwLjA2LDQ4Ljg1LDQ2LjA4LDQ4Ljg1DQoJCWMyMC4wNiwwLDMyLjExLTExLjkzLDMyLjExLTI1LjkyYzAtNS4yMi0xLjY0LTEwLjgyLTUuMjEtMTYuMTRjLTIuODksMTUuMDQtMTEuMjEsMjMuMzEtMjQuNiwyMy4zMQ0KCQljLTE0LjMsMC0yNi44OC0xMC44NS0yNi44OC0zMC42MmMwLTE5LjQ0LDEyLjYxLTMyLjczLDMxLjUtMzIuNzNjOS40NiwwLDE3LjA2LDMuMywyMi44MSw4Ljk1DQoJCUM0OTguNTQsMjkzLjA2LDUwMi40OCwzMDMuMzMsNTAyLjQ4LDMxOS41N0w1MDIuNDgsMzE5LjU3eiBNNjYyLjM1LDMzMi4xNGMtMC4yMywwLTAuNDItMC4xMy0wLjYyLTAuMzkNCgkJYy0xNC42OS0xOS4xMy00MS42Ny01NC4zOS00Ny41Mi02Mi4wOWMtNi4xOS04LjA1LTExLjAzLTEwLjctMTcuNDMtMTAuN2MtNC43MywwLTguNTUsMS43NC0xMS4xOCw0LjUzDQoJCWMtMi45NCwzLjE0LTQuNDEsOC00LjQxLDEzLjUydjYzLjA4YzAsNi4zLDEuNjMsMTAuNjIsNC44LDEzLjc3YzMuMzMsMy4zNiw4LjA4LDUuMjIsMTMuODQsNS4yMmMwLjQ1LDAsMC43NSwwLDEuMTYtMC4wNHYtNzIuMzINCgkJYzAtMC41MiwwLjIzLTAuODEsMC41OC0wLjgxYzAuMjYsMCwwLjQyLDAuMTIsMC42MiwwLjQyYzguNjIsMTEuMjEsNDEuMzIsNTMuOTcsNDcuNTgsNjIuMDFjNi4xOSw4LjA0LDExLjAxLDEwLjc1LDE3LjM3LDEwLjc1DQoJCWM0Ljc2LDAsOC41OS0xLjcyLDExLjE5LTQuNWMyLjkyLTMuMTUsNC40Mi03Ljk1LDQuNDItMTMuNTJ2LTYzLjFjMC02LjMtMS42OC0xMC42My00LjgyLTEzLjgyYy0zLjM0LTMuMzMtOC4wNS01LjE4LTEzLjg3LTUuMTgNCgkJYy0wLjQsMC0wLjcxLDAtMS4xNCwwLjAzdjcyLjM3QzY2Mi45MywzMzEuODgsNjYyLjY5LDMzMi4xNCw2NjIuMzUsMzMyLjE0TDY2Mi4zNSwzMzIuMTR6IE0zNDAuMjEsMzM5LjY5DQoJCWMtMC44MSwwLTEuMjctMC4yNy0xLjI3LTAuODFjMC0wLjI5LDAuMjMtMC42NSwwLjY5LTEuMDFjNi4yOS01LjA5LDQ3LjktMzguNjYsNTQuMjUtNDMuODhjMTEuMDMtOC44OCwxMy4zNS0xMy4yMiwxMy4zNS0xOS41Mg0KCQljMC0zLjkzLTEuODQtNy43Mi00LjYxLTEwLjA0Yy0zLjM0LTIuODMtOC4zMy00LjM3LTE2LjQtNC4zN2gtNzAuODhjMCwwLjM1LDAsMC43NSwwLDEuMTNjMCwzLjY3LDAuOCw3LjY3LDIuNjIsMTAuMw0KCQljMi44Niw0LjExLDguMjcsNi40OCwxNS41OCw2LjQ4aDQ2LjUyYzAuODIsMCwxLjI3LDAuMjUsMS4yNywwLjY3YzAsMC4zNi0wLjIsMC42MS0wLjcyLDFjLTYuNTgsNS4zNC00NC45OSwzNi4zMy01NC41Nyw0My45OA0KCQljLTExLjA2LDguODgtMTMuMjYsMTMuMy0xMy4yNiwxOS42YzAsMy45MSwxLjg1LDcuNjksNC42Myw5Ljk5YzMuMzQsMi44NSw4LjM0LDQuNDEsMTYuNDQsNC40MWg3NC4xM2MwLTAuMywwLTAuNDgsMC0wLjcxDQoJCWMwLTUuMjYtMS40OS05Ljc5LTQuNjQtMTIuNjVjLTMuNjItMy4zNC04LjMtNC41Ni0xNy4wOC00LjU2SDM0MC4yMUwzNDAuMjEsMzM5LjY5eiIvPg0KCTxwYXRoIGNsYXNzPSJzdDAiIGQ9Ik0yNjYuMywyNzkuNTdjMC0xMS44LTkuMDgtMjAuNzQtMjIuMDQtMTkuNzRjLTI3LjUsMi4xMS0zMS4wNSwzMy4zOS0xMy4xNSwzNS4zOQ0KCQljMTguNzEsMi4wOSwyNS40MS0xNy43LDI1Ljc3LTE4LjgxYzAtMC4wMSwwLjAyLTAuMDEsMC4wMiwwYzAuMDQsMS4zNCwxLjA0LDI4LjU3LTI2LjczLDI4LjU3Yy0xNC40MywwLTIxLjg2LTExLjc5LTIxLjg2LTIyLjAxDQoJCWMwLTE1LjE1LDE0Ljc0LTMwLjIyLDM1LjUzLTMxLjAyYzExLjY1LTAuNDUsMTkuMzIsMi4zLDI1LjMzLDguMzFjMTIuMjUsMTIuMjUsOC43MiwzNS4yMi0xLjE5LDQ2LjU2DQoJCWMtMTUuNzQsMTgtMzcuODYsMjIuNTgtNTguNDcsMTMuMzRzLTI4LTM2LTE1LjUxLTU4LjM5YzQuNTktOC4yMywyMS4yOC0yNi41OCw0OS45NS0yNi41OGMzNi40LDAsNTQuODYsMjUuOCw1MS41Myw1Ni4xMQ0KCQljLTIuNTUsMjMuMjItMTYuNjYsNDAuMDUtMjMuMiw0Ny4xNWMtMjguNzMsMzEuMjMtNzAuOTYsMzcuNDUtOTcuNTYsMjEuMjFjLTE0LjY0LTguOTQtMjMuMTYtMjQuOTgtMjEuMjctNDMuMTQNCgkJYzEuNjIsMTMuMTEsOC4xNiwyNC40NiwxOS4wNCwzMS44N2MyMS43NSwxNC44Myw1OC4xMSwxNi44Nyw4NC40LTEyLjA0Yy0yNi40MiwxOS43My01Ny4yOCwxOS40NC03OC4zNiw1LjcNCgkJYy0xOS4zNC0xMi42LTI0LjY2LTM3Ljc1LTE1LjE5LTYyLjYzYy00Ljc1LDIyLjE4LDIuODgsNDIuNzQsMTkuNjYsNTMuNDZjMjYuMTUsMTYuNyw2NC4yNCw3LjEsODguMjQtMTkuOA0KCQljOC4xOC05LjE3LDEyLjg3LTIxLjUzLDEyLjcyLTMyLjgxYy0wLjI1LTE4LjgxLTEzLjM2LTM1LjctMzkuODMtMzUuN2MtMjcuMTcsMC00NS44MywyMS00NS44MywzOC40OA0KCQljMCwxOS40LDEzLjMyLDMwLjQ4LDMwLjY5LDMwLjQ4QzI0Ni4xNywzMTMuNTQsMjY2LjMsMzAyLjcsMjY2LjMsMjc5LjU3eiIvPg0KPC9nPg0KPC9zdmc+DQo=';
 /* EN lockup viewBox 841.89x595.28 (h/w .707) vs AR 1350x1080 (h/w .8):
    EN needs x1.131 width so its rendered height matches the AR lockup */
-const LOGO_W = { 'splash-logo': 172, 'login-logo': 120, 'app-logo': 74 };
+const LOGO_W = { 'splash-logo': 172, 'app-logo': 74 };
 const EN_LOGO_K = 0.8 / (595.28 / 841.89);
-  ['splash-logo', 'login-logo', 'app-logo'].forEach(id => {
+  ['splash-logo', 'app-logo'].forEach(id => {
     const im = $(id); if (!im) return;
     if (id === 'app-logo') {
       /* App header — sized by VISIBLE artwork, not the padded canvas.
@@ -6499,8 +6492,9 @@ function setWorld(id) {
 /* MVP authentication wording and 9-digit suffix (+963 fixed). */
 Object.assign(I18N.en, {
   mvp_edit_profile:"Edit profile",
-  mvp_customer_name:"Dear Customer",
+  mvp_welcome:"Welcome",
   mvp_first_name:"First name",
+  mvp_name_limit:"Up to 10 characters per name.",
   mvp_family_name:"Last name",
   mvp_email:"Email",
   mvp_email_hint:"An email is optional. Confirm a new address with a code before saving it.",
@@ -6510,7 +6504,7 @@ Object.assign(I18N.en, {
   mvp_email_sent:"Enter the 6-digit confirmation code for",
   mvp_email_demo:"Prototype only: enter 123456. No email is sent.",
   mvp_email_locked:"For your security, email verification is locked. Try again when the timer ends.",
-  mvp_devices:"Sessions and trusted devices",
+  mvp_devices:"Sessions and logged in devices",
   mvp_device_limit:"Remove a remembered device before remembering this one.",
   mvp_current_session:"Current session",
   mvp_remembered_devices:"Remembered devices",
@@ -6521,6 +6515,8 @@ Object.assign(I18N.en, {
   mvp_remembered_session:"Remembered session",
   mvp_no_devices:"No remembered devices",
   mvp_remove_device:"Remove device",
+  mvp_remove_verify:"Enter the code to confirm device removal.",
+  mvp_remove_locked:"Device removal is locked. Try again when the timer ends.",
   mvp_end_session:"End session",
   mvp_notifications:"Notification settings",
   mvp_notifications_allow:"Allow notifications",
@@ -6549,13 +6545,16 @@ Object.assign(I18N.en, {
   mvp_consent_saved:"Agreement recorded in this browser only (demo).",
   mvp_signin_sub:"Sign in using your Zain mobile or ADSL number.",
   mvp_number_label:"Mobile or ADSL number",
-  mvp_help_mobile:"Mobile: enter 9 digits without 0 (e.g. 944000000).",
+  mvp_help_mobile:"Mobile: enter 9 digits without 0 (e.g. 944222111).",
   mvp_help_landline:"ADSL landline: enter 9 digits without 0 (e.g. 115430741).",
   mvp_otp_to_contact:"Enter the 6-digit code sent to the registered contact number",
-  mvp_otp_contact_hint:"The code goes to the contact mobile number registered with the line.",
-  mvp_phone_hint:"944 000 000",
+  mvp_otp_entry:"Enter the 6-digit verification code.",
+  mvp_otp_demo_contact:"Demo contact number for this line.",
+  mvp_otp_contact_unavailable:"The registered contact number is unavailable in this preview.",
+  mvp_phone_hint:"944 222 111",
   mvp_nine_digits:"Enter 9 digits after +963, without the leading 0.",
-  mvp_phone_error:"Enter exactly 9 digits without 0: mobile 944000000 or ADSL 115430741.",
+  mvp_phone_unregistered:"This number is not registered. Check the number and try again.",
+  mvp_phone_error:"Enter exactly 9 digits without 0: mobile 944222111 or ADSL 115430741.",
   mvp_otp_demo:"Prototype only: enter 123456. No SMS is sent.",
   mvp_remember_t:"Remember Me",
   mvp_remember_s:"Remember this phone to open your dashboard without entering a new code next time. You can sign out at any time.",
@@ -6563,16 +6562,17 @@ Object.assign(I18N.en, {
 mvp_remember_demo:"Prototype only: remembered-phone recognition is simulated in this browser.",
    mvp_otp_incomplete:"Enter all 6 digits of the verification code.",
    mvp_help_heading:"Sign in with a mobile or ADSL number",
-   mvp_help_text:"Use the same field for mobile and ADSL. Enter 9 digits after +963, without the leading 0. Example: 944000000 (mobile) or 115430741 (landline). When a contact number is registered for the line, the verification code goes to that number. No password or sign-up form is needed.",
+   mvp_help_text:"Use the same field for mobile and ADSL. Enter 9 digits after +963, without the leading 0. Example: 944222111 (mobile) or 115430741 (landline). When a contact number is registered for the line, the verification code goes to that number. No password or sign-up form is needed.",
    mvp_guide_heading:"Prototype testing",
-   mvp_guide_1:"Use the number 944000000 and the demonstration code 123456. No real SMS or voice call is placed.",
+   mvp_guide_1:"Use the number 944222111 and the demonstration code 123456. No real SMS or voice call is placed.",
    mvp_guide_2:"The code expires after 3 minutes. Request another after 30 seconds. Five incorrect attempts lock sign-in for 15 minutes.",
    mvp_guide_3:"After verification, choose Remember Me or Not now. Signing out removes the remembered device and requires a new code."
 });
 Object.assign(I18N.ar, {
   mvp_edit_profile:"تعديل الملف الشخصي",
-  mvp_customer_name:"عميلنا العزيز",
+  mvp_welcome:"مرحباً",
   mvp_first_name:"الاسم",
+  mvp_name_limit:"الحد الأقصى 10 محارف لكل اسم.",
   mvp_family_name:"الكنية",
   mvp_email:"البريد الإلكتروني",
   mvp_email_hint:"البريد الإلكتروني اختياري. أكّد العنوان الجديد برمز قبل حفظه.",
@@ -6582,7 +6582,7 @@ Object.assign(I18N.ar, {
   mvp_email_sent:"أدخل رمز التأكيد المؤلف من 6 أرقام للبريد",
   mvp_email_demo:"للتجربة فقط: أدخل 123456. لن تُرسل رسالة بريد إلكتروني.",
   mvp_email_locked:"حفاظاً على أمانك، تم قفل التحقق من البريد. حاول مجدداً عند انتهاء المؤقّت.",
-  mvp_devices:"الجلسات والأجهزة الموثوقة",
+  mvp_devices:"الجلسات والأجهزة المسجّل دخولها",
   mvp_device_limit:"أزل جهازاً متذكّراً قبل تذكّر هذا الجهاز.",
   mvp_current_session:"الجلسة الحالية",
   mvp_remembered_devices:"الأجهزة المتذكّرة",
@@ -6593,6 +6593,8 @@ Object.assign(I18N.ar, {
   mvp_remembered_session:"جلسة على جهاز متذكّر",
   mvp_no_devices:"لا توجد أجهزة متذكّرة",
   mvp_remove_device:"إزالة الجهاز",
+  mvp_remove_verify:"أدخل الرمز لتأكيد إزالة الجهاز.",
+  mvp_remove_locked:"تم قفل إزالة الجهاز. حاول مجدداً عند انتهاء المؤقّت.",
   mvp_end_session:"إنهاء الجلسة",
   mvp_notifications:"إعدادات الإشعارات",
   mvp_notifications_allow:"السماح بالإشعارات",
@@ -6621,13 +6623,16 @@ Object.assign(I18N.ar, {
   mvp_consent_saved:"تم تسجيل الموافقة في المتصفح فقط للتجربة.",
   mvp_signin_sub:"سجّل الدخول باستخدام رقم الموبايل أو ADSL من زين.",
    mvp_number_label:"رقم الموبايل أو ADSL",
-   mvp_help_mobile:"الموبايل: أدخل 9 أرقام دون الصفر الأول، مثال: 944000000.",
+   mvp_help_mobile:"الموبايل: أدخل 9 أرقام دون الصفر الأول، مثال: 944222111.",
    mvp_help_landline:"الخط الأرضي ADSL: أدخل 9 أرقام دون الصفر الأول، مثال: 115430741.",
    mvp_otp_to_contact:"أدخل رمز التحقق المؤلف من 6 أرقام المُرسل إلى رقم التواصل المسجّل",
-   mvp_otp_contact_hint:"يُرسل الرمز إلى رقم الموبايل المسجّل للتواصل مع صاحب الخط.",
-  mvp_phone_hint:"944 000 000",
+   mvp_otp_entry:"أدخل رمز التحقق المؤلف من 6 أرقام.",
+   mvp_otp_demo_contact:"رقم المتابعة التجريبي لهذا الخط.",
+   mvp_otp_contact_unavailable:"رقم المتابعة المسجّل غير متاح في هذه النسخة التجريبية.",
+  mvp_phone_hint:"944 222 111",
   mvp_nine_digits:"أدخل 9 أرقام بعد ‎+963 دون الصفر الأول.",
-  mvp_phone_error:"أدخل 9 أرقام دون الصفر الأول؛ مثال موبايل: 944000000 أو أرضي: 115430741.",
+  mvp_phone_unregistered:"هذا الرقم غير مسجّل لدينا. تحقّق من الرقم وحاول مجدداً.",
+  mvp_phone_error:"أدخل 9 أرقام دون الصفر الأول؛ مثال موبايل: 944222111 أو أرضي: 115430741.",
   mvp_otp_demo:"للتجربة فقط: أدخل 123456. لن تُرسل رسالة SMS حقيقية.",
   mvp_remember_t:"تذكرني",
   mvp_remember_s:"تذكّر هذا الهاتف لفتح حسابك دون إدخال رمز جديد في كل مرة. يمكنك تسجيل الخروج في أي وقت.",
@@ -6635,9 +6640,9 @@ Object.assign(I18N.ar, {
 mvp_remember_demo:"للتجربة فقط: يتم محاكاة التعرف على الهاتف المتذكّر في هذا المتصفح.",
    mvp_otp_incomplete:"أدخل جميع الأرقام الستة لرمز التحقق.",
    mvp_help_heading:"تسجيل الدخول برقم الموبايل أو ADSL",
-   mvp_help_text:"استخدم نفس الحقل للموبايل وADSL. أدخل 9 أرقام بعد ‎+963 دون الصفر الأول. مثال: 944000000 للموبايل أو 115430741 للأرضي. عند وجود رقم تواصل مسجّل للخط، يصل رمز التحقق إلى ذلك الرقم. لا حاجة لكلمة مرور أو إنشاء حساب.",
+   mvp_help_text:"استخدم نفس الحقل للموبايل وADSL. أدخل 9 أرقام بعد ‎+963 دون الصفر الأول. مثال: 944222111 للموبايل أو 115430741 للأرضي. عند وجود رقم تواصل مسجّل للخط، يصل رمز التحقق إلى ذلك الرقم. لا حاجة لكلمة مرور أو إنشاء حساب.",
    mvp_guide_heading:"اختبار النموذج",
-   mvp_guide_1:"استخدم الرقم 944000000 ورمز التجربة 123456. لن يتم إرسال SMS أو إجراء مكالمة حقيقية.",
+   mvp_guide_1:"استخدم الرقم 944222111 ورمز التجربة 123456. لن يتم إرسال SMS أو إجراء مكالمة حقيقية.",
    mvp_guide_2:"تنتهي صلاحية الرمز بعد 3 دقائق. يمكن طلب رمز آخر بعد 30 ثانية. يتم قفل تسجيل الدخول 15 دقيقة بعد 5 محاولات خاطئة.",
    mvp_guide_3:"بعد التحقق اختر تذكرني أو ليس الآن. تسجيل الخروج يلغي تذكر الجهاز ويتطلب رمزاً جديداً."
 });
@@ -6688,6 +6693,7 @@ function syncLangPills() { document.querySelectorAll('[data-langpick]').forEach(
 
 /* Prototype session flags, NOT production authentication. Backend and signed
    device tokens are required for real network recognition/Remember Me. */
+const MVP_SIGNIN_NUMBERS = new Set(['0944222111', '0947222548', '0115430741']);
 const MVP_AUTH_KEY = 'zain_mvp_remembered_demo_v1';
 const MVP_PROFILE_KEY = 'zain_mvp_profile_demo_v1';
 const MVP_DEVICE_LIMIT = 3;
@@ -6726,12 +6732,24 @@ function forgetCurrentDevice() {
 let mvpSessionRemembered = false;
 let mvpSessionActivityAt = Date.now();
 function mvpRemembered() {
-  try { const x = JSON.parse(localStorage.getItem(MVP_AUTH_KEY) || 'null'); return x && /^0[1-9]\d{8}$/.test(x.number) ? x : null; }
+  try { const x = JSON.parse(localStorage.getItem(MVP_AUTH_KEY) || 'null'); return x && MVP_SIGNIN_NUMBERS.has(x.number) ? x : null; }
   catch (e) { return null; }
 }
 function mvpLocalPhone(el) {
   // +963 is displayed separately. The same field accepts 9-digit mobile/data and 1xxxxxxxx landlines.
   return mvpSanitizePhone(el);
+}
+function mvpSignInNumber(fieldId, errorId) {
+  const number = '0' + mvpLocalPhone($(fieldId));
+  const error = !validNum(number) ? 'mvp_phone_error'
+    : !MVP_SIGNIN_NUMBERS.has(number) ? 'mvp_phone_unregistered' : '';
+  if (error) {
+    $(errorId).querySelector('span').dataset.k = error;
+    setErr(errorId, error);
+    return null;
+  }
+  clearErr(errorId);
+  return number;
 }
 function mvpLineKind(local) {
   const n = arToLatin(String(local || '')).replace(/\D/g, '').replace(/^0/, '');
@@ -6740,30 +6758,38 @@ function mvpLineKind(local) {
   if (n === '964000000') return 'data';
   return 'mobile';
 }
+// Masked contact fixtures for the prototype's sample lines. Live data comes from BSS.
+const MVP_DEMO_OTP_CONTACTS = {
+  '0115430741': '0944•••000',
+  '0114444444': '0945•••741',
+  '0964000000': '0947•••548'
+};
 function mvpOtpDestination(num) {
+  const label = $('a-otp-sent-label');
+  const destination = $('a-otp-num');
+  const hint = $('mvp-otp-contact-hint');
   const email = AUTH.otpReturn === 'sh-profile';
-  for (const [id, key] of [['a-otp-title', email ? 'mvp_email_title' : 'a_otp_t'], ['a-otp-demo', email ? 'mvp_email_demo' : 'mvp_otp_demo'], ['a-otp-wrongnum', email ? 'mvp_email_wrong' : 'a_wrongnum']]) {
+  for (const [id, key] of [['a-otp-title', email ? 'mvp_email_title' : 'a_otp_t'], ['a-otp-demo', email ? 'mvp_email_demo' : 'mvp_otp_demo'], ['a-otp-wrongnum', email ? 'mvp_email_wrong' : AUTH.otpReturn === 'sh-mvp-devices' ? 'back' : 'a_wrongnum']]) {
     const element = $(id);
     element.dataset.k = key;
     element.textContent = T(key);
   }
   if (email) {
-    const label = $('a-otp-sent-label');
     label.dataset.k = 'mvp_email_sent';
     label.textContent = T('mvp_email_sent');
     const [local, domain] = num.split('@');
-    $('a-otp-num').textContent = local.slice(0,1) + '•••@' + domain;
-    $('mvp-otp-contact-hint').hidden = true;
+    destination.textContent = local.slice(0,1) + '•••@' + domain;
+    hint.hidden = true;
     return;
   }
-  const kind = mvpLineKind(num);
-  const contact = (kind === 'adsl' || kind === 'data');
-  const label = $('a-otp-sent-label');
-  label.textContent = contact ? T('mvp_otp_to_contact') : T('a_otp_s');
-  label.dataset.k = contact ? 'mvp_otp_to_contact' : 'a_otp_s';
-  // Never fabricate an actual contact number. Production uses a BSS-masked contact.
-  $('a-otp-num').textContent = contact ? '••••••••••' : maskedNum(num);
-  $('mvp-otp-contact-hint').hidden = !contact;
+  const number = '0' + arToLatin(String(num || '')).replace(/\D/g, '').replace(/^0/, '');
+  const usesContact = mvpLineKind(number) !== 'mobile';
+  const masked = usesContact ? MVP_DEMO_OTP_CONTACTS[number] : (validNum(number) ? maskedNum(number) : '');
+  label.dataset.k = masked ? (usesContact ? 'mvp_otp_to_contact' : 'a_otp_s') : 'mvp_otp_entry';
+  label.textContent = T(label.dataset.k);
+  destination.textContent = masked || '';
+  hint.hidden = !usesContact;
+  hint.textContent = usesContact ? T(masked ? 'mvp_otp_demo_contact' : 'mvp_otp_contact_unavailable') : '';
 }
 function mvpSanitizePhone(el, value) {
   const raw = value ?? el.value;
@@ -6846,10 +6872,9 @@ function wrongPassword(errId) {
 $('a-signin-form').addEventListener('submit', e => {
   e.preventDefault();
   if (lockedNow()) { showScreen('scr-auth-locked'); return; }
-  const suffix = mvpLocalPhone($('a-num'));
-  if (!/^[1-9]\d{8}$/.test(suffix)) { setErr('a-signin-err', 'mvp_phone_error'); return; }
-  const num = '0' + suffix; // display +963 + nine digits; internal BSS format stays 09xxxxxxxx
-  clearErr('a-signin-err'); AUTH.number = num;
+  const num = mvpSignInNumber('a-num', 'a-signin-err');
+  if (!num) return;
+  AUTH.number = num;
   // No password, no guest mode: OTP is always required on manual sign-in.
   AUTH.otpAction = '';
   startOtp(num, mvpAfterOtp, 'scr-login');
@@ -6874,7 +6899,8 @@ $('a-to-signup').onclick = () => showScreen('scr-auth-signup1');
 $('a-to-forgot').onclick = () => showScreen('scr-auth-forgot');
 $('a-em-forgot').onclick = () => showScreen('scr-auth-forgot');
 $('a-lock-back').onclick = () => {
-  if (AUTH.otpReturn === 'sh-profile') returnToMvpEmail();
+  if (AUTH.otpReturn === 'sh-mvp-devices') returnToMvpDevices();
+  else if (AUTH.otpReturn === 'sh-profile') returnToMvpEmail();
   else if (AUTH.otpReturn === 'sh-addline') returnToAddLine();
   else showScreen('scr-login');
 };
@@ -6973,7 +6999,7 @@ function startOtp(num, after, ret) {
   clearErr('a-otp-err'); clearBoxes(otpBoxes);
   const panel = $('scr-auth-otp');
   const sheet = $('sh-mvp-otp');
-  if (ret === 'sh-addline' || ret === 'sh-profile') {
+  if (ret === 'sh-addline' || ret === 'sh-profile' || ret === 'sh-mvp-devices') {
     panel.classList.remove('screen', 'auth', 'on');
     sheet.appendChild(panel);
     if (openEl !== sheet) openSheet(sheet);
@@ -6997,7 +7023,7 @@ function verifyOtp(code) {
   if (!AUTH.otpLive) return;
   if (Date.now() > AUTH.otpDeadline) { otpDead('a_expired_msg'); return; }
   // Only a prototype: accept the published test code, not real SMS verification.
-  if ((AUTH.otpReturn === 'scr-login' || AUTH.otpReturn === 'sh-addline' || AUTH.otpReturn === 'sh-profile') && code !== '123456') {
+  if ((AUTH.otpReturn === 'scr-login' || AUTH.otpReturn === 'sh-addline' || AUTH.otpReturn === 'sh-profile' || AUTH.otpReturn === 'sh-mvp-devices') && code !== '123456') {
      AUTH.otpWrongTotal++;
      AUTH.otpAttempts = Math.max(0, 5 - AUTH.otpWrongTotal);
     VIB(30);
@@ -7041,25 +7067,35 @@ $('a-otp-resend').onclick = () => {
 };
 $('a-otp-cancel').onclick = () => $('a-otp-back').click();
 $('a-otp-wrongnum').onclick = () => {
-  if (AUTH.otpReturn === 'sh-profile') returnToMvpEmail();
+  if (AUTH.otpReturn === 'sh-mvp-devices') returnToMvpDevices();
+  else if (AUTH.otpReturn === 'sh-profile') returnToMvpEmail();
   else if (AUTH.otpReturn === 'sh-addline') returnToAddLine();
-  else { mvpSanitizePhone($('a-cn-num'), AUTH.number || ''); showScreen('scr-auth-changenum'); }
+  else {
+    AUTH.otpLive = false;
+    AUTH.otpAfter = null;
+    mvpSanitizePhone($('a-cn-num'), AUTH.number || '');
+    clearErr('a-cn-err');
+    showScreen('scr-auth-changenum');
+  }
 };
 $('a-otp-back').onclick = () => {
-  if (AUTH.otpReturn === 'sh-profile') returnToMvpEmail();
+  if (AUTH.otpReturn === 'sh-mvp-devices') returnToMvpDevices();
+  else if (AUTH.otpReturn === 'sh-profile') returnToMvpEmail();
   else if (AUTH.otpReturn === 'sh-addline') returnToAddLine();
-  else showScreen(AUTH.otpReturn);
+  else {
+    AUTH.otpLive = false;
+    AUTH.otpAfter = null;
+    showScreen(AUTH.otpReturn);
+  }
 };
 $('a-cn-form').addEventListener('submit', e => {
   e.preventDefault();
-  const suffix = mvpLocalPhone($('a-cn-num'));
-  if (!/^[1-9]\d{8}$/.test(suffix)) { setErr('a-cn-err', 'mvp_phone_error'); return; }
-  clearErr('a-cn-err');
-  const num = '0' + suffix;
-AUTH.number = num;
-   mvpSanitizePhone($('a-num'), suffix); // Keep Back / Wrong number coherent with the verified number.
-   startOtp(num, mvpAfterOtp, 'scr-login');
- });
+  const num = mvpSignInNumber('a-cn-num', 'a-cn-err');
+  if (!num) return;
+  AUTH.number = num;
+  mvpSanitizePhone($('a-num'), num); // Keep Back / Wrong number coherent with the verified number.
+  startOtp(num, mvpAfterOtp, 'scr-login');
+});
 
 /* ---------- PIN (13a / 13b / enter) ---------- */
 const pin1Boxes = [...document.querySelectorAll('.a-pin1-box')];
@@ -7175,9 +7211,9 @@ showScreen = function (id) {
     syncLangPills();
     /* No PIN or biometric sign-in in MVP. */
   }
-  if (id === 'scr-auth-remember') { var src = $('login-logo').getAttribute('src'); if (src) $('mvp-remember-logo').setAttribute('src', src); syncLangPills(); }
+  if (id === 'scr-auth-remember') syncLangPills();
   if (id === 'scr-auth-locked') {
-    const messages = {'sh-profile':'mvp_email_locked', 'sh-addline':'mvp_addline_locked'};
+    const messages = {'sh-profile':'mvp_email_locked', 'sh-addline':'mvp_addline_locked', 'sh-mvp-devices':'mvp_remove_locked'};
     const message = messages[AUTH.otpReturn];
     for (const [id, key] of [['a-lock-message', message || 'a_locked_s'], ['a-lock-back', message ? 'back' : 'a_back_signin']]) {
       const el = $(id);
@@ -7240,7 +7276,10 @@ function goTab(name, first) {
   const btns = [...document.querySelectorAll('#tabbar button')];
   btns.forEach(b => { const on = b.dataset.go === name; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   placePill();
-  if (name === 'home') requestAnimationFrame(animBars);
+  if (name === 'home') {
+    fitHomeGreeting();
+    requestAnimationFrame(animBars);
+  }
   if (name === 'bundles') syncBundleCardSize(); /* v48 fix: tab switches don't re-render, so sync when the tab becomes visible */
   $('tabs').scrollTop = 0;
 }
@@ -7701,6 +7740,15 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
   syncBundleCardSize();
   syncFinderCardSize();
 });
+function bundleCatalogSection(bd) {
+  if (bd.segment === 'btl' || !bd.segment) return bd.segment;
+  const kinds = bd.kinds.map(benefit => benefit.kind);
+  if (bd.roaming || kinds.includes('roaming')) return 'roaming';
+  if (kinds.includes('all')) return 'combo';
+  const dataKinds = ['data', 'social', 'night', 'bonus'];
+  if (!kinds.some(kind => dataKinds.includes(kind))) return null;
+  return bd.services?.length || kinds.some(kind => !dataKinds.includes(kind)) ? 'combo' : 'data';
+}
 function renderBundles() {
   const bands = [['all', T('all')], ['daily', T('b_daily')], ['weekly', T('b_weekly')], ['monthly', T('b_monthly')]];
   const ch = $('b-chips'); ch.innerHTML = '';
@@ -7716,7 +7764,8 @@ function renderBundles() {
   const hb = $('btn-history'); if (hb) { hb.onclick = () => openHistory(); hb.setAttribute('aria-label', T('h_title')); }
   const hs = $('h-search'); if (hs) hs.oninput = () => { S.hQuery = hs.value.trim().toLowerCase(); renderHistory(); };
   if ($('view-history')) renderHistory();
-  const all = BUNDLES[S.world];
+  const pinnedIds = S.bPinned || [];
+  const all = BUNDLES[S.world].filter(bd => bundleCatalogSection(bd) || pinnedIds.includes(bd.id));
   const filtered = all.filter(bd => (S.bFilter === 'all' || bBand(bd) === S.bFilter) && (!S.bOffers || bd.offer));
   const list = $('b-list'); list.innerHTML = '';
   if (!filtered.length) {
@@ -7745,9 +7794,13 @@ function renderBundles() {
     emp.appendChild(row);
     list.appendChild(emp);
   } else {
-    const pinnedItems = (S.bPinned || []).map(id => filtered.find(bd => bd.id === id)).filter(Boolean);
-    [['btl', T('b_just')], ['pinned', T('b_pinned')], ['foryou', T('b_recommended')], ['atl', T('b_allbundles')], ['plan', T('b_sec_plan')], ['addon', T('b_sec_addon')]].forEach(([seg, title]) => {
-      const items = seg === 'pinned' ? pinnedItems : filtered.filter(bd => bd.segment === seg && !(S.bPinned && S.bPinned.includes(bd.id)));
+    const pinnedItems = pinnedIds.map(id => filtered.find(bd => bd.id === id && bd.segment !== 'btl')).filter(Boolean);
+    const sections = [
+      ['btl', T('b_just')], ['pinned', T('b_pinned')], ['combo', T('b_sec_combo')],
+      ['data', T('b_sec_data')], ['roaming', T('b_sec_roaming')]
+    ];
+    sections.forEach(([seg, title]) => {
+      const items = seg === 'pinned' ? pinnedItems : filtered.filter(bd => bundleCatalogSection(bd) === seg && (seg === 'btl' || !pinnedIds.includes(bd.id)));
       if (!items.length) return;
       const collapsed = !!(S.bSecCollapsed && S.bSecCollapsed[seg]);
       const wrap = document.createElement('div'); wrap.className = 'bsec-wrap' + (collapsed ? ' collapsed' : '');
@@ -8202,9 +8255,8 @@ function openBundle(bd) {
   var popTag = bd.activated
     ? '<span class="bpill-sm ' + (popAutoOn ? 'bpill-auto' : 'bpill-grey') + '" style="flex:none;min-height:24px;padding:0 11px;box-shadow:0 6px 14px rgba(10,25,30,.28)">' + T('b_activated') + (popAutoOn ? ' <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>' : '') + '</span>'
     : (bd.offer ? '<span class="bpill-sm bpill-offer" style="flex:none;min-height:24px;padding:0 11px">' + T('b_offer') + '</span>' : '');
-  var shareable = bd.segment !== 'btl' || !!bd.offer;
+  var allowBundleActions = bd.segment !== 'btl';
   var isPinned = !!(S.bPinned && S.bPinned.includes(bd.id));
-  var pinnable = bd.segment !== 'btl' || isPinned;
   var shareLink = 'https://zain.sy/bundles/' + bd.id;
   var actPur = bd.activated ? PURCHASES.find(function (x) { return x.bid === bd.id && x.status === 'active' && x.vt; }) : null;
   var validRow = actPur
@@ -8247,8 +8299,8 @@ function openBundle(bd) {
     + '<div style="display:flex;gap:14px;align-items:center">'
     + '<span class="bi" style="width:60px;height:60px;border-start-start-radius:18px;border-start-end-radius:18px;border-end-start-radius:18px;border-end-end-radius:30px;background:' + popHeroBg + ';display:flex;align-items:center;justify-content:center"><img decoding="async" src="' + Z(popHeroIcon, popHeroTone) + '" alt="" width="32" height="32"></span>'
     + '<div style="flex:1;min-width:0"><p class="st" id="sh-bundle-t">' + B(bd.n) + '</p></div>'
-    + '<button class="icobtn sharebtn" id="b-share" type="button" aria-label="' + T('b_share') + '"' + (shareable ? '' : ' disabled') + ' style="flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.49" x2="8.59" y2="10.49"/></svg></button>'
-    + (pinnable ? '<button class="icobtn pinbtn' + (isPinned ? ' pinned' : '') + '" id="b-pin" type="button" aria-label="' + (isPinned ? T('b_pinned') : T('b_pin')) + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '" style="flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l-1.5 6h-7L7 4z"/><path d="M12 10v11"/></svg></button>' : '')
+    + (allowBundleActions ? '<button class="icobtn sharebtn" id="b-share" type="button" aria-label="' + T('b_share') + '" style="flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.49" x2="8.59" y2="10.49"/></svg></button>' : '')
+    + (allowBundleActions ? '<button class="icobtn pinbtn' + (isPinned ? ' pinned' : '') + '" id="b-pin" type="button" aria-label="' + (isPinned ? T('b_pinned') : T('b_pin')) + '" aria-pressed="' + (isPinned ? 'true' : 'false') + '" style="flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10l-1.5 6h-7L7 4z"/><path d="M12 10v11"/></svg></button>' : '')
     + '</div>'
     + (popTag ? '<div style="padding-inline-start:74px;margin-top:-15px">' + popTag + '</div>' : '')
     + '</div>'
@@ -8906,13 +8958,27 @@ function openAbout() {
 }
 function renderMvpProfile() {
   const profile = mvpProfile();
-  const name = [profile.first, profile.family].map(part => part.trim()).filter(Boolean).join(' ') || T('mvp_customer_name');
+  const name = [profile.first, profile.family].map(part => part.trim()).filter(Boolean).join(' ');
   $('prof-name').textContent = name;
   $('home-name').textContent = name;
-  $('avatar').textContent = name[0].toUpperCase();
+  $('avatar').textContent = name.charAt(0).toUpperCase();
+  fitHomeGreeting();
+}
+function fitHomeGreeting() {
+  const greeting = $('home-name').parentElement;
+  const row = greeting.closest('.h-idrow');
+  row.classList.remove('wide-greeting');
+  greeting.style.removeProperty('--greeting-size');
+  if (!greeting.clientWidth || greeting.scrollWidth <= greeting.clientWidth) return;
+  row.classList.add('wide-greeting');
+  if (greeting.scrollWidth > greeting.clientWidth) {
+    const size = parseFloat(getComputedStyle(greeting).fontSize);
+    greeting.style.setProperty('--greeting-size', Math.floor(size * greeting.clientWidth / greeting.scrollWidth) + 'px');
+  }
 }
 function openMvpProfile(reset = true) {
   const profile = mvpProfile();
+  clearErr('prof-name-error');
   if (reset) {
     $('prof-in-name').value = profile.first;
     $('prof-in-family').value = profile.family;
@@ -8933,6 +8999,15 @@ function returnToMvpEmail() {
   if (!S.authed) { showScreen('scr-login'); return; }
   showScreen('app');
   openMvpProfile(false);
+}
+function returnToMvpDevices() {
+  AUTH.otpLive = false;
+  AUTH.otpAfter = null;
+  AUTH.otpAction = '';
+  AUTH.otpReturn = 'scr-login';
+  const atLimit = !S.authed;
+  showScreen(atLimit ? 'scr-auth-remember' : 'app');
+  openMvpDevices(atLimit);
 }
 function openMvpDevices(atLimit = false) {
   const profile = mvpProfile();
@@ -8963,12 +9038,19 @@ function openMvpDevices(atLimit = false) {
     const current = device.id === mvpDeviceId;
     const date = new Date(device.rememberedAt).toLocaleDateString(LANG === 'ar' ? 'ar-SY' : 'en-GB');
     addDeviceAction(row, T(current ? 'mvp_this_device' : 'mvp_other_device') + ' · ' + date, T('mvp_remove_device'), () => {
-      if (current) forgetCurrentDevice();
-      else {
-        profile.devices = profile.devices.filter(item => item.id !== device.id);
-        saveMvpProfile();
-      }
-      openMvpDevices(atLimit);
+      const number = AUTH.number;
+      if (!validNum(number) || (!S.authed && !atLimit)) return;
+      closeOverlays(true);
+      AUTH.otpAction = T('mvp_remove_verify');
+      startOtp(number, () => {
+        if (AUTH.number !== number || (!S.authed && !atLimit)) return;
+        if (current) forgetCurrentDevice();
+        else {
+          profile.devices = profile.devices.filter(item => item.id !== device.id);
+          saveMvpProfile();
+        }
+        returnToMvpDevices();
+      }, 'sh-mvp-devices');
     });
     list.appendChild(row);
   }
@@ -8989,14 +9071,23 @@ function openMvpNotifications() {
 }
 function bindProfile() {
   $('btn-edit-prof').onclick = () => openMvpProfile();
+  $('prof-form').addEventListener('input', () => clearErr('prof-name-error'));
+  document.fonts?.ready.then(fitHomeGreeting);
+  window.addEventListener('resize', fitHomeGreeting);
   $('mvp-remember-after-removal').onclick = () => $('mvp-remember-yes').click();
   $('prof-in-email').addEventListener('input', renderMvpEmailStatus);
   $('prof-form').addEventListener('submit', event => {
     event.preventDefault();
     if (!S.authed || openEl !== $('sh-profile')) return;
     const profile = mvpProfile();
-    const first = $('prof-in-name').value.trim();
-    const family = $('prof-in-family').value.trim();
+    const nameFields = [$('prof-in-name'), $('prof-in-family')];
+    const invalidName = nameFields.find(field => field.value.trim().length > field.maxLength);
+    if (invalidName) {
+      setErr('prof-name-error', 'mvp_name_limit');
+      invalidName.focus();
+      return;
+    }
+    const [first, family] = nameFields.map(field => field.value.trim());
     const email = $('prof-in-email').value.trim();
     const save = () => {
       if (!S.authed || mvpProfile() !== profile) return;
@@ -11023,7 +11114,7 @@ function renderUCard() {
   const host = $('u-slots'); if (!host) return;
   const active = uActiveBundles(), meter = active.length === 0;
   const title = $('u-title'); if (title) title.textContent = T('u_bundleusage');
-  const va = $('u-viewall'); if (va) { const getB = (meter && S.ucMode !== 'error' && S.ucMode !== 'error-mandatory' && S.ucMode !== 'loading' && S.ucMode !== 'session'); va.textContent = getB ? T('u_getbundle') + (LANG === 'ar' ? ' \u2190' : ' \u2192') : T('bu_viewall'); } /* v94: arrow only on Get a bundle, never on View more */
+  const va = $('u-viewall'); if (va) { const getB = (meter && S.ucMode !== 'error' && S.ucMode !== 'error-mandatory' && S.ucMode !== 'loading' && S.ucMode !== 'session'); va.textContent = getB ? T('u_getbundle') : T('bu_viewall'); }
   let html = '', sig = '';
   if (S.ucMode === 'error' || S.ucMode === 'error-mandatory') {
     const isMand = S.ucMode === 'error-mandatory';
