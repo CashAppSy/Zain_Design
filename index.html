@@ -1942,9 +1942,22 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 .pay-invoice small{display:block;color:var(--ink-soft);overflow-wrap:anywhere}
 .pay-invoice strong:last-child{white-space:nowrap;margin-inline-start:auto}
 .pay-invoice input{width:19px;height:19px;accent-color:var(--btn-bg)}
+.pay-bill-choice{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay-bill-choice label{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700}
+.pay-bill-choice input{accent-color:var(--btn-bg)}
+.pay-bill-choice label:has(input:checked){border-color:var(--btn-bg);background:var(--glass-deep)}
+#pay-account-pane{padding:14px;margin-bottom:12px}
+#pay-account-amount{width:100%;margin-top:8px}
 #pay-method-sec #btn-pay{margin-top:12px}
 .checkout-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #provider-frame{width:100%;height:500px;max-height:58vh;background:#f1f7f5;border:0;border-radius:14px}
+#dlg-receipt{top:var(--receipt-center,50%);translate:0 -50%;max-height:var(--receipt-max-height,calc(100% - 32px));padding:18px;gap:12px}
+#dlg-receipt .checkdraw{width:56px;height:56px;flex:none}
+#rc-body{width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;text-align:start}
+#rc-body .kv{align-items:flex-start}
+#rc-body .v{min-width:0;overflow-wrap:anywhere}
+.receipt-actions{display:flex;gap:8px;width:100%;flex:none}
+.receipt-actions .btn{flex:1}
 
 </style>
 </head>
@@ -2460,13 +2473,24 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
           <input id="custom-amt" class="num" inputmode="numeric" data-k-ph="custom_ph" placeholder="Custom amount" aria-label="Custom amount" dir="ltr">
         </div>
         <div id="pane-bill" hidden>
+          <fieldset class="pay-bill-choice">
+            <legend class="sr" data-k="pay_bill_mode">Payment type</legend>
+            <label class="card"><input type="radio" name="pay-bill-mode" value="invoices" checked><span data-k="pay_select_invoices">Select invoices</span></label>
+            <label class="card"><input type="radio" name="pay-bill-mode" value="account"><span data-k="pay_custom_payment">Pay a custom amount</span></label>
+          </fieldset>
+          <div id="pay-invoices-pane">
           <div class="pay-invoice-head">
             <h2 class="micro" data-k="pay_issued">Issued invoices</h2>
             <button type="button" class="linklike" id="pay-select-all"></button>
           </div>
           <div id="bill-lines" class="pay-invoices"></div>
+          </div>
+          <div id="pay-account-pane" class="card" hidden>
+            <label for="pay-account-amount" data-k="amount">Amount</label>
+            <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="custom_ph" placeholder="Custom amount">
+          </div>
           <div class="rcard">
-            <div class="kv total"><span class="k" data-k="pay_selected_total">Selected total</span><strong class="v num"><span id="bill-total">0</span> <span data-k="syp">SYP</span></strong></div>
+            <div class="kv total"><span class="k" id="pay-bill-total-label">Selected total</span><strong class="v num"><span id="bill-total">0</span> <span data-k="syp">SYP</span></strong></div>
           </div>
         </div>
         <section id="pane-payment-history" hidden aria-labelledby="pay-history-title">
@@ -2592,7 +2616,6 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <a id="mvp-consent-read" href="#mvp-consent-terms" aria-controls="mvp-consent-terms" data-k="mvp_consent_view">View terms and privacy</a>
   <iframe id="mvp-consent-terms" title="Sample terms and privacy notice" sandbox hidden></iframe>
   <button class="btn block" id="mvp-consent-yes" type="button" data-k="mvp_consent_agree">Agree</button>
-  <button class="btn ghost" id="mvp-consent-cancel" type="button" data-k="cancel">Cancel</button>
   <p class="mvp-consent-proto" data-k="mvp_consent_demo">Prototype only: final legal links and server consent records are pending.</p>
 </dialog>
 <div id="scrim"></div>
@@ -2763,6 +2786,7 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <span class="mo-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>
   <p class="st title" id="payok-t" data-k="payok_t">Payment successful</p>
   <p class="sd body num" id="payok-d" style="color:var(--ink-soft)"></p>
+  <button class="btn ghost block" id="btn-payok-pdf" type="button" data-k="pay_receipt_pdf">Download PDF receipt</button>
   <button class="btn block" data-close data-k="done">Done</button>
 </div>
 
@@ -2907,13 +2931,13 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 </div>
 
 <!-- IMPORTED: RECEIPT -->
-<div class="dlg" id="dlg-receipt" role="alertdialog" aria-modal="true" aria-labelledby="rc-t" style="max-height:84%;overflow-y:auto">
+<div class="dlg" id="dlg-receipt" role="dialog" aria-modal="true" aria-labelledby="rc-t">
   <svg class="checkdraw" id="rc-check" viewBox="0 0 100 100" fill="none"><circle class="circ" cx="50" cy="50" r="48" stroke="#C3D534" stroke-width="5"/><path class="tick" d="M32 51l12 12 24-26" stroke="#23AEB7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <p class="st title" id="rc-t" data-k="rcpt_t">Payment receipt</p>
-  <div class="rcard" style="width:100%;text-align:start" id="rc-body"></div>
-  <div class="srow" style="width:100%">
-    <button class="btn ghost" id="btn-rc-dl" data-k="rcpt_dl">Download receipt</button>
-    <button class="btn" id="btn-rc-home" data-k="rcpt_home">Back to home</button>
+  <div class="rcard" id="rc-body" tabindex="0"></div>
+  <div class="receipt-actions">
+    <button class="btn ghost" id="btn-rc-dl" type="button" data-k="pay_receipt_pdf">Download PDF receipt</button>
+    <button class="btn" type="button" data-close data-k="close">Close</button>
   </div>
 </div>
 
@@ -3062,6 +3086,9 @@ activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can�
 activation_topup:"Top up",activation_pay_advance:"Pay in advance",
 pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay",pay_issued:"Issued invoices",
 pay_issued_on:"Issued",pay_selected_total:"Selected total",pay_select_all:"Select all",pay_deselect_all:"Clear selection",
+pay_bill_mode:"Payment type",pay_select_invoices:"Select invoices",pay_custom_payment:"Pay a custom amount",pay_account_payment:"Account payment",
+pay_receipt_date:"Date",pay_receipt_line:"Line number",
+pay_receipt_pdf:"Download PDF receipt",pay_receipt_pdf_failed:"Couldn’t create the PDF receipt. Try again.",
 pay_no_invoices:"No outstanding invoices.",pay_no_history:"No payments for this line yet.",pay_invoice_payment:"Invoice payment",
 pay_provider_demo:"Demo checkout. No money will be charged.",pay_demo_done:"Demo payment recorded.",
 pay_data_line:"Data",
@@ -3104,6 +3131,9 @@ activation_credit:"تم بلوغ الحد الائتماني",activation_credit_
 activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
 pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع",pay_issued:"الفواتير الصادرة",
 pay_issued_on:"تاريخ الإصدار",pay_selected_total:"إجمالي الفواتير المحددة",pay_select_all:"تحديد الكل",pay_deselect_all:"إلغاء التحديد",
+pay_bill_mode:"نوع الدفع",pay_select_invoices:"تحديد الفواتير",pay_custom_payment:"دفع مبلغ مخصص",pay_account_payment:"دفعة على الحساب",
+pay_receipt_date:"التاريخ",pay_receipt_line:"رقم الخط",
+pay_receipt_pdf:"تنزيل الإيصال PDF",pay_receipt_pdf_failed:"تعذّر إنشاء إيصال PDF. حاول مجدداً.",
 pay_no_invoices:"لا توجد فواتير مستحقة.",pay_no_history:"لا توجد مدفوعات لهذا الخط بعد.",pay_invoice_payment:"دفع فاتورة",
 pay_provider_demo:"دفع تجريبي. لن يُخصم أي مبلغ.",pay_demo_done:"تم تسجيل الدفعة التجريبية.",
 pay_data_line:"بيانات",
@@ -8268,6 +8298,7 @@ function anchorOrigin(dd, trigger) {
 function openSheet(el, trigger) {
   closeOverlays(true);
   openEl = el;
+  if (activationResultOpen()) setActivationBackgroundInert(true);
   if (!el.classList.contains('dd')) $('scrim').classList.add('on'); /* tap-outside layer: big popups only — small menus (bell, number) keep the UI live behind them */
   if (!el.classList.contains('dd')) $('stage').classList.add('focus'); /* big popups only — small menus (bell, number) keep the UI live behind them */
   if (el.classList.contains('dd') && trigger) { el.style.visibility = 'hidden'; el.classList.add('on'); anchorOrigin(el, trigger); el.style.visibility = ''; }
@@ -8280,10 +8311,17 @@ function openSheet(el, trigger) {
     else { el.tabIndex = -1; el.focus({ preventScroll: true }); }
   }, 120);
 }
+function activationResultOpen() {
+  return openEl?.classList.contains('activation-result');
+}
+function setActivationBackgroundInert(inert) {
+  document.querySelectorAll('#stage > .screen, #prototype-tools').forEach(el => { el.inert = inert; });
+}
 function closeOverlays(silent) {
   $('stage').classList.remove('focus'); /* openSheet re-adds it in the same frame when switching popups */
   const jobs = [];
   if (openEl) {
+    if (activationResultOpen()) setActivationBackgroundInert(false);
     const el = openEl; openEl = null;
     if (pendingBundleActivation?.sheet === el) pendingBundleActivation.cancel();
     if (el.id === 'sh-provider-checkout') {
@@ -8300,7 +8338,7 @@ function closeOverlays(silent) {
   const bn = $('btn-num'); if (bn) bn.setAttribute('aria-expanded', 'false');
   return Promise.all(jobs).then(() => { if (!openEl || openEl.classList.contains('dd')) $('scrim').classList.remove('on'); }); /* guard: a popup opened since this close began keeps its scrim — the stale async removal was killing tap-outside on every open */
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && openEl) closeOverlays(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openEl && !activationResultOpen()) closeOverlays(); });
 /* r1: arrow-key navigation inside open dropdown menus */
 document.addEventListener('keydown', e => {
   if (!openEl || !openEl.classList.contains('dd')) return;
@@ -8312,14 +8350,17 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
   else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
 });
-$('scrim').addEventListener('click', () => closeOverlays());
+$('scrim').addEventListener('click', () => { if (!activationResultOpen()) closeOverlays(); });
 /* menus (.dd) have no scrim: any pointer-down outside the open menu dismisses it, and the tap still reaches the UI behind (menus keep the UI live) */
 document.addEventListener('pointerdown', e => {
   if (!openEl || !openEl.classList.contains('dd')) return;
   if (openEl.contains(e.target) || e.target.closest('#btn-bell,#btn-num')) return;
   closeOverlays();
 });
-document.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeOverlays(); });
+document.addEventListener('click', e => {
+  const close = e.target.closest('[data-close]');
+  if (close && (!activationResultOpen() || openEl.contains(close))) closeOverlays();
+});
 /* v97: popup scrollbars glow while scrolling, fade when idle */
 document.addEventListener('scroll', (e) => {
   const el = e.target;
@@ -9482,6 +9523,13 @@ function bindPay() {
   };
   $('seg-payment').onclick = () => { S.paySeg = paymentSegment(); impRenderPaySeg(); };
   $('seg-history').onclick = () => { S.paySeg = 'history'; impRenderPaySeg(); };
+  $('pane-bill').querySelectorAll('[name="pay-bill-mode"]').forEach(radio => {
+    radio.onchange = () => { billPayMode = radio.value; syncBillPayment(); };
+  });
+  $('pay-account-amount').oninput = event => {
+    event.target.value = arToLatin(event.target.value).replace(/\D/g,'').slice(0,7);
+    syncBillPayment();
+  };
   $('pay-select-all').onclick = () => {
     const bills = outstandingInvoices();
     selectedInvoices = new Set(bills.every(bill => selectedInvoices.has(bill.id)) ? [] : bills.map(bill => bill.id));
@@ -10162,6 +10210,7 @@ const PAY_STORAGE = 'zain_demo_payments_v1';
 let paymentHistory = [];
 let savedTestCard = false;
 let selectedInvoices = new Set();
+let billPayMode = 'invoices';
 let pendingPayment = null;
 try {
   const saved = JSON.parse(localStorage.getItem(PAY_STORAGE) || '{}');
@@ -10190,6 +10239,16 @@ function outstandingInvoices() {
 function selectedBillAmount() {
   return outstandingInvoices().reduce((sum,bill) => sum + (selectedInvoices.has(bill.id) ? bill.amount : 0),0);
 }
+function syncBillPayment() {
+  const custom = billPayMode === 'account';
+  const amount = custom ? Number($('pay-account-amount').value) : selectedBillAmount();
+  $('pay-invoices-pane').hidden = custom;
+  $('pay-account-pane').hidden = !custom;
+  $('pane-bill').querySelectorAll('[name="pay-bill-mode"]').forEach(radio => { radio.checked = radio.value === billPayMode; });
+  $('pay-bill-total-label').textContent = T(custom ? 'amount' : 'pay_selected_total');
+  $('bill-total').textContent = fmtN(amount);
+  if (paymentSegment() === 'bill') $('btn-pay').disabled = amount <= 0;
+}
 function renderBillLines() {
   const bills = outstandingInvoices();
   const host = $('bill-lines');
@@ -10205,9 +10264,8 @@ function renderBillLines() {
     input.addEventListener('change', () => {
       if(input.checked) selectedInvoices.add(bill.id);
       else selectedInvoices.delete(bill.id);
-      $('bill-total').textContent = fmtN(selectedBillAmount());
       $('pay-select-all').textContent = T(bills.every(entry => selectedInvoices.has(entry.id)) ? 'pay_deselect_all' : 'pay_select_all');
-      $('btn-pay').disabled = !selectedBillAmount();
+      syncBillPayment();
     });
     row.append(input);
     row.insertAdjacentHTML('beforeend', `<span><bdi>${bill.id}</bdi><small>${T('pay_issued_on')} ${hDate(bill.date)}</small></span><strong>${fmtN(bill.amount)} ${T('syp')}</strong>`);
@@ -10219,8 +10277,29 @@ function renderBillLines() {
     empty.textContent = T('pay_no_invoices');
     host.append(empty);
   }
-  $('bill-total').textContent = fmtN(selectedBillAmount());
-  if (paymentSegment() === 'bill') $('btn-pay').disabled = !selectedBillAmount();
+  syncBillPayment();
+}
+function paymentDate(entry, includeTime = false) {
+  if (!Number.isFinite(entry.paidAt)) return hDate(entry.date);
+  const options = {day:'2-digit', month:'short', year:'numeric'};
+  if (includeTime) Object.assign(options, {hour:'2-digit', minute:'2-digit'});
+  return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG' : 'en-GB', options).format(entry.paidAt);
+}
+function paymentKindLabel(kind) {
+  return T({bill:'pay_invoice_payment', account:'pay_account_payment', recharge:'pay_seg_re'}[kind]);
+}
+function paymentReceipt(entry, number) {
+  const rows = [
+    [T(Number.isFinite(entry.paidAt) ? 'rcpt_date' : 'pay_receipt_date'), paymentDate(entry, true)],
+    [T('rcpt_amount'), fmtN(entry.amount) + ' ' + T('syp')],
+    [T('pay_bill_mode'), paymentKindLabel(entry.kind)],
+    [T('pay_receipt_line'), number],
+    [T('method'), B(METHODS.find(method => method.id === entry.method)?.n)]
+  ];
+  if (entry.id) rows.push([T('rcpt_txn'), entry.id]);
+  rows.push(...entry.invoices.map(id => [T('pay_issued'), id]));
+  rows.push([T('rcpt_words'), wordsCur(entry.amount)]);
+  return {id:entry.id, title:T('rcpt_t'), sub:T('pay_demo_done'), rows};
 }
 function renderPaymentHistory() {
   const host = $('pay-history-list');
@@ -10233,16 +10312,12 @@ function renderPaymentHistory() {
     const title = document.createElement('strong');
     const detail = document.createElement('small');
     const amount = document.createElement('strong');
-    title.textContent = T(entry.kind === 'bill' ? 'pay_invoice_payment' : 'pay_seg_re');
-    detail.textContent = [B(METHODS.find(method => method.id === entry.method)?.n),hDate(entry.date),...entry.invoices].filter(Boolean).join(' · ');
+    title.textContent = paymentKindLabel(entry.kind);
+    detail.textContent = [B(METHODS.find(method => method.id === entry.method)?.n),paymentDate(entry),...entry.invoices].filter(Boolean).join(' · ');
     amount.textContent = fmtN(entry.amount) + ' ' + T('syp');
     body.append(title,detail);
     item.append(body,amount);
-    item.onclick = () => showReceipt({
-      title:T('pay_history_title'), sub:T('pay_demo_done'), amount:entry.amount,
-      rows:[[T('line_t'),S.lines[S.curLine]], [T('method'),B(METHODS.find(method => method.id === entry.method)?.n)],
-        [T('rcpt_date'),hDate(entry.date)], ...entry.invoices.map(id => [T('pay_issued'),id])]
-    });
+    item.onclick = () => showReceipt(paymentReceipt(entry, S.lines[S.curLine]));
     host.append(item);
   }
   if (!host.children.length) {
@@ -10330,9 +10405,10 @@ function paymentPreviewDocument(transaction, framed) {
 }
 function startPayment() {
   if (!S.authed || (pendingPayment?.popup && !pendingPayment.popup.closed)) return;
-  const kind = paymentSegment();
+  const kind = paymentSegment() === 'bill' && billPayMode === 'account' ? 'account' : paymentSegment();
   const invoices = kind === 'bill' ? outstandingInvoices().filter(invoice => selectedInvoices.has(invoice.id)) : [];
-  const amount = kind === 'bill' ? invoices.reduce((sum,bill) => sum + bill.amount,0) : S.payAmt;
+  const amount = kind === 'bill' ? invoices.reduce((sum,bill) => sum + bill.amount,0)
+    : kind === 'account' ? Number($('pay-account-amount').value) : S.payAmt;
   if (!Number.isSafeInteger(amount) || amount <= 0) return;
   const transaction = {
     id: crypto.randomUUID(), line:currentLineKey(), number:String(S.lines[S.curLine]).replace(/[^\d+ -]/g,''), kind, method:S.method, amount,
@@ -10375,41 +10451,156 @@ window.addEventListener('message', event => {
   const paid = new Set(paymentHistory.filter(entry => entry.line === transaction.line).flatMap(entry => entry.invoices));
   if (transaction.invoices.some(id => paid.has(id))) { impRenderPaySeg(); return; }
   const {popup,loginAt,number,...entry} = transaction;
-  paymentHistory.unshift(entry);
+  const receiptEntry = {...entry, paidAt:Date.now()};
+  paymentHistory.unshift(receiptEntry);
   savedTestCard ||= transaction.method === 'paymera' && event.data.saveCard === true;
   savePayments();
   if (transaction.line === currentLineKey() && transaction.kind === 'recharge') S.balance += transaction.amount;
-  selectedInvoices = new Set();
+  if (transaction.line === currentLineKey()) {
+    selectedInvoices = new Set();
+    $('pay-account-amount').value = '';
+  }
   renderUsageNums();
   impRenderPaySeg();
   $('payok-d').textContent = T('pay_demo_done') + ' ' + fmtN(transaction.amount) + ' ' + T('syp');
+  $('btn-payok-pdf').onclick = () => downloadReceiptPdf(paymentReceipt(receiptEntry, number));
   openSheet($('dlg-payok'));
 });
 
+function fitPaymentReceipt() {
+  const receipt = $('dlg-receipt');
+  if (openEl !== receipt) return;
+  const bounds = stage().getBoundingClientRect();
+  const top = Math.max(bounds.top, 0);
+  const bottom = Math.min(bounds.bottom, innerHeight);
+  if (bottom <= top) return;
+  receipt.style.setProperty('--receipt-center', ((top + bottom) / 2 - bounds.top) + 'px');
+  receipt.style.setProperty('--receipt-max-height', Math.max(bottom - top - 32, 0) + 'px');
+}
+window.addEventListener('resize', fitPaymentReceipt);
+window.addEventListener('scroll', fitPaymentReceipt, {passive:true});
 function showReceipt(o) {
-  const d = new Date();
-  const ds = d.toLocaleDateString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) +
-    ' ' + d.toLocaleTimeString(LANG === 'ar' ? 'ar-EG' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
-  const rows = [[T('rcpt_date'), `<span class="num">${ds}</span>`]]
-    .concat(o.rows.map(([k, v]) => [k, `<span class="num">${v}</span>`]));
-  if (o.amount != null) rows.splice(1, 0, [T('rcpt_amount'), `<span class="num">${fmtN(o.amount)} ${T('syp')}</span>`]);
-  if (o.amount != null) rows.push([T('rcpt_words'), wordsCur(o.amount)]);
   $('rc-t').textContent = o.title;
-  $('rc-body').innerHTML = `<p class="cap" style="margin-bottom:8px">${o.sub || ''}</p>` +
-    rows.map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+  const body = $('rc-body');
+  const note = document.createElement('p');
+  note.className = 'cap';
+  note.textContent = o.sub || '';
+  body.replaceChildren(note);
+  for (const [label, value] of o.rows) {
+    const row = document.createElement('div');
+    row.className = 'kv';
+    const key = document.createElement('span');
+    key.className = 'k';
+    key.textContent = label;
+    const data = document.createElement('bdi');
+    data.className = 'v';
+    data.textContent = value;
+    row.append(key, data);
+    body.append(row);
+  }
+  body.scrollTop = 0;
   const chk = $('rc-check');
   chk.classList.remove('play'); void chk.getBoundingClientRect(); chk.classList.add('play');
   openSheet($('dlg-receipt'));
-  $('btn-rc-dl').onclick = () => {
-    const txt = [o.title, o.sub || '', '—']
-      .concat(rows.map(([k, v]) => `${k}: ${String(v).replace(/<[^>]+>/g, '')}`)).join('\n');
-    const a = document.createElement('a');
-    a.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
-    a.download = 'zain-receipt.txt';
-    document.body.appendChild(a); a.click(); a.remove();
-    toast(T('done')); VIB(10);
-  };
-  $('btn-rc-home').onclick = () => closeOverlays().then(() => goTab('home'));
+  fitPaymentReceipt();
+  $('btn-rc-dl').onclick = () => downloadReceiptPdf(o);
+}
+
+function drawReceiptPage(receipt) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1190;
+  canvas.height = 1684;
+  const context = canvas.getContext('2d');
+  const rtl = LANG === 'ar';
+  const margin = 78;
+  const width = canvas.width - 2 * margin;
+  const edge = rtl ? canvas.width - margin : margin;
+  context.textAlign = rtl ? 'right' : 'left';
+  context.textBaseline = 'top';
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = '#124249';
+  context.fillRect(0, 0, canvas.width, 212);
+  context.fillStyle = '#23aeb7';
+  context.fillRect(0, 212, canvas.width, 8);
+
+  function write(text, y, font, color, lineHeight) {
+    const value = String(text ?? '');
+    context.font = font;
+    context.fillStyle = color;
+    context.direction = /[\u0600-\u06ff]/.test(value) ? 'rtl' : 'ltr';
+    const lines = [];
+    let line = '';
+    for (const word of value.split(/\s+/)) {
+      const next = line ? line + ' ' + word : word;
+      if (line && context.measureText(next).width > width) { lines.push(line); line = word; }
+      else line = next;
+    }
+    if (line) lines.push(line);
+    for (const content of lines) {
+      context.fillText(content, edge, y, width);
+      y += lineHeight;
+    }
+    return y;
+  }
+  write('Zain Syria', 55, '700 31px Zain, Arial, sans-serif', '#dcf8f2', 40);
+  write(receipt.title, 104, '700 54px Zain, Arial, sans-serif', '#fff', 66);
+  let y = write(receipt.sub, 260, '30px Zain, Arial, sans-serif', '#435d61', 42) + 22;
+  for (const [label, value] of receipt.rows) {
+    y = write(label, y, '28px Zain, Arial, sans-serif', '#435d61', 34);
+    y = write(value, y + 3, '700 36px Zain, Arial, sans-serif', '#153237', 45) + 14;
+    context.fillStyle = '#d5e5e3';
+    context.fillRect(margin, y, width, 2);
+    y += 22;
+  }
+  return canvas;
+}
+function receiptPdfBlob(canvas) {
+  const jpeg = Uint8Array.from(atob(canvas.toDataURL('image/jpeg', 0.94).split(',')[1]), c => c.charCodeAt(0));
+  const encoder = new TextEncoder();
+  const parts = [];
+  const offsets = [0];
+  let length = 0;
+  function append(value) {
+    const bytes = typeof value === 'string' ? encoder.encode(value) : value;
+    parts.push(bytes);
+    length += bytes.length;
+  }
+  function object(...contents) {
+    offsets.push(length);
+    append((offsets.length - 1) + ' 0 obj\n');
+    contents.forEach(append);
+    append('\nendobj\n');
+  }
+  append('%PDF-1.4\n');
+  object('<< /Type /Catalog /Pages 2 0 R >>');
+  object('<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+  object('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Receipt 5 0 R >> >> /Contents 4 0 R >>');
+  const paint = 'q\n595 0 0 842 0 0 cm\n/Receipt Do\nQ\n';
+  object('<< /Length ' + paint.length + ' >>\nstream\n', paint, 'endstream');
+  object('<< /Type /XObject /Subtype /Image /Width ' + canvas.width + ' /Height ' + canvas.height +
+    ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpeg.length + ' >>\nstream\n', jpeg, '\nendstream');
+  const xref = length;
+  append('xref\n0 ' + offsets.length + '\n0000000000 65535 f \n');
+  offsets.slice(1).forEach(offset => append(String(offset).padStart(10,'0') + ' 00000 n \n'));
+  append('trailer\n<< /Size ' + offsets.length + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+  return new Blob(parts, {type:'application/pdf'});
+}
+function downloadReceiptPdf(receipt) {
+  try {
+    const pdf = receiptPdfBlob(drawReceiptPage(receipt));
+    const link = document.createElement('a');
+    const reference = String(receipt.id || '').replace(/[^a-z0-9-]/gi,'');
+    const url = URL.createObjectURL(pdf);
+    link.href = url;
+    link.download = 'zain-receipt' + (reference ? '-' + reference : '') + '.pdf';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  } catch {
+    toast(T('pay_receipt_pdf_failed'));
+  }
 }
 
 function setAlertIcon(ok) {
@@ -10602,6 +10793,8 @@ function selectCurrentLine(index) {
   if (!S.lines[index] || index === S.curLine) return;
   S.curLine = index;
   selectedInvoices = new Set();
+  billPayMode = 'invoices';
+  $('pay-account-amount').value = '';
   saveState();
   window.__ucOnLineChange?.();
   renderNum();
@@ -12254,7 +12447,6 @@ renderUCard();
     endMvpSession();
   }
   $m('mvp-consent-card').addEventListener('cancel', dismissConsent);
-  $m('mvp-consent-cancel').addEventListener('click', dismissConsent);
   $m('mvp-consent-yes').addEventListener('click',function(){
     agreedLoginAt = mvpSessionLoginAt;
     const agreement = {number:num(), version:CONSENT_VER, at:new Date().toISOString()};
