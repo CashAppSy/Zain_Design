@@ -605,7 +605,7 @@ input{caret-color:var(--btn-bg)}
 .reward .rc{font-size:var(--f-head);font-weight:800;white-space:nowrap;color:var(--btn-fg);
   background:var(--btn-bg);padding:8px 14px;border-radius:99px}
 /* ============ pay ============ */
-#pay-hero{border-radius:var(--r-xl);padding:22px;text-align:center}
+#pay-hero{border-radius:var(--r-xl);padding:18px 22px;text-align:center}
 #pay-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
 .amtchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
 .amtchips .chip{min-height:48px;padding:0 20px;font-size:var(--f-head)}
@@ -748,7 +748,7 @@ img{-webkit-user-drag:none}
 #toast{position:absolute;left:50%;bottom:calc(108px + env(safe-area-inset-bottom));bottom:calc(108px + max(env(safe-area-inset-bottom),18px));transform:translateX(-50%) translateY(16px);
   z-index:80;background:var(--ink);color:var(--toast-fg);padding:13px 22px;border-radius:99px;
   font-size:var(--f-body);font-weight:700;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility .28s ease,transform .28s ease;white-space:normal;text-align:center;text-wrap:balance;
-  box-shadow:0 12px 32px rgba(0,0,0,.3);max-width:88%}
+  box-shadow:0 12px 32px rgba(0,0,0,.3);max-width:88%;pointer-events:none}
 #toast.on{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
 #stage[data-theme="light"]{--toast-fg:#ffffff}
 #stage[data-theme="dark"]{--toast-fg:#0d2b31}
@@ -1935,29 +1935,96 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 #tab-pay [hidden]{display:none!important}
 .pay-line-field{display:block;margin:10px 0}
 .pay-line-field select{width:100%;text-align:start;font-weight:700}
-.pay-invoice-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+#tab-pay #pay-seg{margin-bottom:10px}
+#tab-pay #pay-seg button[aria-selected="false"]{color:color-mix(in srgb,var(--ink) 78%,transparent)}
+#pay-hero .amt,#bill-hero .amt{line-height:1.12;margin:2px 0 10px}
+#pay-hero .amtchips{margin:12px 0 10px}
+#pay-hero .amtchips .chip{flex:1;justify-content:center;padding-inline:8px}
+#pay-hero #custom-amt{min-height:52px}
+#bill-hero{padding:22px 22px 16px;text-align:center;border-radius:var(--r-xl)}
+#bill-hero .amt{font-size:44px;font-weight:800;letter-spacing:-.02em}
+#pay-bill-cycle{display:inline-flex;align-items:center;gap:6px;margin:0;color:var(--ink-soft);font-size:13px;font-weight:700}
+#pay-current-balance{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--glass-brd);text-align:start;font-size:var(--f-cap)}
+#pay-current-balance strong{white-space:nowrap}
+#pay-bill-plan{margin:10px 0 0;color:var(--ink-soft);font-size:var(--f-cap)}
+#bill-details{margin-top:16px;text-align:start}
+#btn-bill-expand{display:grid;place-items:center;width:38px;height:38px;margin:12px auto 0;border-radius:50%;border:1px solid var(--glass-brd);background:var(--glass);color:var(--ink)}
+#btn-bill-expand[aria-expanded="true"] svg{transform:rotate(180deg)}
+#tab-pay .home-sec{margin-top:18px}
+#methods .method{padding:12px 16px;margin-bottom:8px}
+#methods .method.on{background:var(--glass-deep);border-color:color-mix(in srgb,var(--btn-bg) 55%,transparent)}
+.pay-brand{display:inline-block;flex:none;border-radius:12px;object-fit:cover}
+.pay-history-month{margin:8px 2px 0}
+.pay-invoice.pay-history-row{width:100%;padding:12px 16px;box-shadow:none}
+.pay-history-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:13px;background:var(--glass-deep);border:1px solid var(--glass-brd);color:var(--ink-soft)}
+.pay-history-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:3px;color:var(--ink-soft);font-size:var(--f-cap)}
+.pay-history-meta .pay-brand{border-radius:5px}
+.pay-history-total{text-align:end;white-space:nowrap}
+.pay-history-total small{margin-top:3px}
+.pay-history-total .recharge{color:#067647}
+#stage[data-theme="dark"] .pay-history-total .recharge{color:#32d583}
+.pay-history-empty{text-align:center;padding:36px 20px}
+.pay-history-empty .pay-history-icon{margin:0 auto 12px;width:56px;height:56px;border-radius:18px}
+.pay-history-empty p{margin:6px 0 0}
+@media (max-width:370px){
+  .pay-invoice.pay-history-row{padding-inline:10px;gap:7px}
+  .pay-history-row .pay-history-icon{width:30px;height:34px}
+}
 .pay-invoices{display:grid;gap:8px;margin-bottom:12px}
 .pay-invoice{display:flex;align-items:center;gap:10px;padding:13px 15px;text-align:start}
-.pay-invoice span,.pay-invoice div{flex:1;min-width:0}
+.pay-invoice > span:not(.pay-history-icon),.pay-invoice > div:not(.pay-history-total){flex:1;min-width:0}
 .pay-invoice small{display:block;color:var(--ink-soft);overflow-wrap:anywhere}
 .pay-invoice strong:last-child{white-space:nowrap;margin-inline-start:auto}
-.pay-invoice input{width:19px;height:19px;accent-color:var(--btn-bg)}
-.pay-bill-choice{border:0;margin:0 0 14px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pay-bill-choice label{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700}
-.pay-bill-choice input{accent-color:var(--btn-bg)}
-.pay-bill-choice label:has(input:checked){border-color:var(--btn-bg);background:var(--glass-deep)}
-#pay-account-pane{padding:14px;margin-bottom:12px}
-#pay-account-amount{width:100%;margin-top:8px}
+#bill-lines .pay-invoice{min-height:76px;background:var(--glass-deep);border-radius:16px;box-shadow:none;cursor:pointer}
+#bill-lines .pay-invoice:has(input:checked){background:var(--glass)}
+#bill-lines input{appearance:none;display:grid;place-items:center;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--ink-faint);border-radius:50%}
+#bill-lines input:checked{background:var(--btn-bg);border-color:var(--btn-bg)}
+#bill-lines input:checked::after{content:"";width:9px;height:5px;border:solid white;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+#bill-lines input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+#pay-invoices-pane h2{margin-bottom:10px}
+#bill-lines .bill-required{border-color:color-mix(in srgb,var(--ink) 35%,transparent);cursor:default}
+#bill-lines .bill-required input:checked{background:var(--ink);border-color:var(--ink)}
+#bill-lines .bill-status{display:table;margin:4px 0;padding:2px 8px;border-radius:20px;background:var(--glass-deep);color:var(--ink);font-weight:800}
+#bill-lines .bill-status.bill-overdue{display:table;margin:4px 0;padding:2px 8px;border-radius:20px;background:#281f51;color:#e6efbd;font-weight:800}
+#pay-bill-count{font-size:var(--f-cap);text-align:center;color:var(--ink-soft);margin:0 0 18px}
+#pay-account-amount{width:100%;min-height:52px;margin-top:8px;text-align:center;font-size:22px;font-weight:800}
 #pay-method-sec #btn-pay{margin-top:12px}
-.checkout-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#provider-frame{width:100%;height:500px;max-height:58vh;background:#f1f7f5;border:0;border-radius:14px}
-#dlg-receipt{top:var(--receipt-center,50%);translate:0 -50%;max-height:var(--receipt-max-height,calc(100% - 32px));padding:18px;gap:12px}
-#dlg-receipt .checkdraw{width:56px;height:56px;flex:none}
-#rc-body{width:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;text-align:start}
-#rc-body .kv{align-items:flex-start}
+#sh-provider-checkout{height:min(610px,calc(100dvh - 70px));max-height:calc(100% - 60px);padding:0;background:#0d133b;border-color:#353d5d;overflow:hidden}
+#sh-provider-checkout.is-otp{height:min(460px,calc(100dvh - 70px))}
+#provider-frame{display:block;width:100%;height:100%;min-height:0;border:0}
+#sh-sham-checkout{padding:14px 20px 24px}
+.sham-heading,.sham-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sham-heading{justify-content:flex-start;margin:12px 0 22px}
+.sham-heading h2{margin:0}
+#sham-otp{display:flex;gap:7px;margin:20px 0 14px}
+#sham-otp .otp{flex:1;min-width:0;height:56px}
+#sham-error{min-height:24px;margin:8px 0}
+.sham-actions{margin-top:20px}
+#sham-resend:disabled{opacity:.7}
+#dlg-receipt{top:var(--receipt-center,50%);translate:0 -50%;max-height:var(--receipt-max-height,calc(100% - 32px));padding:24px;gap:12px}
+.receipt-content{width:100%;min-height:0;overflow:auto;overscroll-behavior:contain}
+#rc-t{margin:4px 0}
+.rc-amt{font-size:34px;font-weight:800;line-height:1.15;margin:6px 0}
+#dlg-subok{top:50%;translate:0 -50%}
+#dlg-subok .sd{margin:0 0 30px}
+#dlg-subok .success-confetti{color:var(--btn-fg);margin:10px 0 12px}
+#dlg-subok .success-check,#dlg-receipt .success-check{display:grid;place-items:center;width:48px;height:48px;border:2px solid color-mix(in srgb,var(--btn-bg) 50%,transparent);border-radius:50%;color:var(--btn-bg);margin:0 auto 6px}
+#dlg-receipt .receipt-content{padding-top:12px}
+#rc-dismiss{position:absolute;z-index:1;top:19px;inset-inline-end:19px;width:48px;height:48px}
+#rc-dismiss svg{width:24px;height:24px}
+#dlg-receipt #rc-body .k{flex:0 1 43%;text-align:start}
+#dlg-receipt #rc-body .v{flex:1;text-align:end;overflow-wrap:anywhere}
+#dlg-receipt .rc-amt{margin-bottom:16px}
+#sh-sham-checkout [hidden]{display:none!important}
+#sham-account{width:100%;margin:6px 0 12px}
+#sham-account-step label{display:block}
+#sham-save-option{font-size:var(--f-cap)}
+#sham-save-option input{accent-color:var(--btn-bg)}
+#methods .method .mt small{display:block;color:var(--ink-soft);font-weight:500}
+#rc-body{width:100%;padding:0 16px;text-align:start}
+#rc-body .kv{align-items:flex-start;font-size:var(--f-cap);padding:10px 0}
 #rc-body .v{min-width:0;overflow-wrap:anywhere}
-.receipt-actions{display:flex;gap:8px;width:100%;flex:none}
-.receipt-actions .btn{flex:1}
+.receipt-actions{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;flex:none}
 
 </style>
 </head>
@@ -2466,35 +2533,39 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
       <div class="view-results-scroll">
         <div class="card" id="pay-pending" hidden style="padding:14px 16px;margin-bottom:12px"><p id="pay-pending-text" style="margin:0 0 10px"></p><div style="display:flex;gap:8px;align-items:center"><button class="btn" id="pay-pending-topup" type="button"></button><button class="linklike" id="pay-pending-dismiss" type="button"></button></div></div>
         <div class="card" id="pay-hero">
-          <img decoding="async" class="zm" src="data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20width%3D%221000%22%20height%3D%221000%22%20viewBox%3D%220%200%201000%201000%22%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip_1%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C0%2C1000%29%22%20d%3D%22M0%201000H1000V0H0Z%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3Cg%3E%0A%3Cg%20clip-path%3D%22url%28%23clip_1%29%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C694.5372%2C506.0624%29%22%20d%3D%22M0%200V-84.881H-114.637C-138.076-84.881-157.079-65.88-157.079-42.441-157.079-19-138.076%200-114.637%200ZM-1.227-187.553C-2.046-188.29-3.11-188.781-4.256-188.781H-384.738C-385.883-188.781-387.029-188.29-387.847-187.553-388.667-186.734-389.075-185.588-389.075-184.443V126.868C-389.075%20128.014-388.667%20129.078-387.847%20129.896-387.029%20130.715-385.883%20131.206-384.738%20131.206H-4.256C-3.11%20131.206-2.046%20130.715-1.227%20129.896-.409%20129.078%200%20128.014%200%20126.868V32.197H-114.637C-155.86%2032.197-189.275-1.219-189.275-42.441-189.275-83.661-155.86-117.077-114.637-117.077H0V-184.443C0-185.588-.409-186.734-1.227-187.553M-318.961%20198.428C-299.086%20200.673-273.414%20200.716-237.522%20200.716-219.03%20200.716-206.821%20200.676-197.763%20199.406-189.214%20198.208-185.889%20196.2-183.723%20193.942-181.719%20191.853-179.911%20188.699-178.694%20181.719-177.85%20176.878-177.406%20170.908-177.178%20163.213H-379.825C-379.252%20164.277-378.516%20165.342-377.861%20166.324L-377.895%20166.348C-372.925%20173.478-366.929%20179.721-360.142%20184.862-350.746%20191.978-338.665%20196.202-318.961%20198.428M24.067%20154.045C18.173%20159.939%2010.232%20163.213%201.965%20163.213H-144.972C-145.215%20172.154-145.749%20180.203-146.976%20187.248-148.867%20198.092-152.602%20208.009-160.486%20216.229-169.57%20225.699-180.924%20229.557-193.294%20231.291-205.132%20232.95-220.043%20232.913-237.678%20232.913-272.793%20232.913-300.531%20232.911-322.574%20230.421-345.19%20227.867-363.734%20222.531-379.582%20210.527-389.097%20203.32-397.438%20194.616-404.314%20184.75L-404.302%20184.741C-413.388%20171.808-418.463%20157.073-421.246%20139.802-421.574%20138.082-421.819%20136.363-422.065%20134.562-422.147%20134.481-422.147%20134.317-422.147%20134.235-422.228%20133.498-422.228%20132.68-422.228%20131.943V36.577-189.518C-422.228-197.867-418.954-205.808-413.061-211.619-407.249-217.513-399.308-220.788-390.959-220.788H1.965C10.232-220.788%2018.173-217.513%2024.067-211.619%2029.88-205.808%2033.153-197.867%2033.153-189.518V131.943C33.153%20140.211%2029.88%20148.151%2024.067%20154.045%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C568.5062%2C559.9171%29%22%20d%3D%22M0%200V-2.443H80.06C90.277-2.443%2097.164%20.222%20102.272%205.332%20107.603%2010.663%20110.488%2018.659%20110.488%2027.987V30.432H30.428C20.433%2030.432%2013.546%2027.765%208.438%2022.657%203.107%2017.326%200%209.552%200%200%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="" width="64" height="64" id="pay-zmoji" style="margin:0 auto 6px;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))">
+          <img decoding="async" class="zm" alt="" width="56" height="56" id="pay-zmoji" style="margin:0 auto 4px;filter:drop-shadow(0 0 12px rgba(255,255,255,.45))">
           <p class="micro" data-k="amount">Amount</p>
           <p class="amt num"><span id="pay-amt">10,000</span> <span style="font-size:18px" data-k="syp">SYP</span></p>
           <div class="amtchips" id="amt-chips"></div>
           <input id="custom-amt" class="num" inputmode="numeric" data-k-ph="custom_ph" placeholder="Custom amount" aria-label="Custom amount" dir="ltr">
         </div>
         <div id="pane-bill" hidden>
-          <fieldset class="pay-bill-choice">
-            <legend class="sr" data-k="pay_bill_mode">Payment type</legend>
-            <label class="card"><input type="radio" name="pay-bill-mode" value="invoices" checked><span data-k="pay_select_invoices">Select invoices</span></label>
-            <label class="card"><input type="radio" name="pay-bill-mode" value="account"><span data-k="pay_custom_payment">Pay a custom amount</span></label>
-          </fieldset>
-          <div id="pay-invoices-pane">
-          <div class="pay-invoice-head">
-            <h2 class="micro" data-k="pay_issued">Issued invoices</h2>
-            <button type="button" class="linklike" id="pay-select-all"></button>
-          </div>
-          <div id="bill-lines" class="pay-invoices"></div>
-          </div>
-          <div id="pay-account-pane" class="card" hidden>
-            <label for="pay-account-amount" data-k="amount">Amount</label>
-            <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="custom_ph" placeholder="Custom amount">
-          </div>
-          <div class="rcard">
-            <div class="kv total"><span class="k" id="pay-bill-total-label">Selected total</span><strong class="v num"><span id="bill-total">0</span> <span data-k="syp">SYP</span></strong></div>
+          <div class="card" id="bill-hero">
+            <p class="micro" data-k="pay_amount_due">Amount due</p>
+            <p class="amt"><bdi id="bill-due-amt" class="num">0</bdi> <span style="font-size:18px" data-k="syp">SYP</span></p>
+            <p id="pay-bill-cycle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="pay-bill-cycle-text"></span></p>
+            <p id="pay-bill-plan"></p>
+            <p id="pay-current-balance"><span data-k="pay_current_balance">Current cycle balance</span><strong><bdi id="pay-current-amount" class="num">0</bdi> <span data-k="syp">SYP</span></strong></p>
+            <div id="bill-details" hidden>
+              <div id="pay-invoices-pane">
+                <h2 class="micro" data-k="pay_billing_cycles">Billing cycles due</h2>
+                <div id="bill-lines" class="pay-invoices"></div>
+                <p id="pay-bill-count" aria-live="polite"></p>
+              </div>
+              <div id="pay-account-pane">
+                <label for="pay-account-amount" class="micro" data-k="activation_pay_advance">Pay in advance</label>
+                <input id="pay-account-amount" class="imp-field num" type="text" inputmode="numeric" dir="ltr" data-k-ph="pay_enter_amount" placeholder="Enter amount" aria-describedby="pay-overdue-note">
+                <p class="cap" id="pay-overdue-note" data-k="pay_overdue_note" hidden>Overdue bills are included in this payment.</p>
+              </div>
+            </div>
+            <button type="button" id="btn-bill-expand" aria-expanded="false" aria-controls="bill-details">
+              <span class="sr" data-k="pay_bill_details">Billing details</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
           </div>
         </div>
         <section id="pane-payment-history" hidden aria-labelledby="pay-history-title">
-          <h2 id="pay-history-title" class="micro" data-k="pay_history_title">Payment history</h2>
+          <h2 id="pay-history-title" class="sr" data-k="pay_history_title">Payment history</h2>
           <div id="pay-history-list" class="pay-invoices"></div>
         </section>
         <div class="home-sec" id="pay-method-sec">
@@ -2772,33 +2843,45 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
   <button class="btn block" type="button" data-close data-k="close">Close</button>
 </div>
 
-<div class="sheet" id="sh-provider-checkout" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
-  <div class="grab" aria-hidden="true"></div>
-  <div class="checkout-head">
-    <h2 class="st" id="checkout-title"></h2>
-    <button class="btn ghost" type="button" data-close data-k="cancel">Cancel</button>
-  </div>
-  <iframe id="provider-frame" title="Payment preview" sandbox="allow-scripts allow-forms"></iframe>
+<div class="sheet" id="sh-provider-checkout" role="dialog" aria-modal="true" aria-label="Paymera">
+  <iframe id="provider-frame" title="Paymera" sandbox="allow-scripts allow-forms"></iframe>
 </div>
 
-<div class="dlg" id="dlg-payok" role="alertdialog" aria-modal="true" aria-labelledby="payok-t">
-  <img decoding="async" id="payok-zm" class="zm" src="data:image/svg+xml,%3Csvg%20fill%3D%22%23FFFFFF%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20version%3D%221.1%22%20width%3D%221000%22%20height%3D%221000%22%20viewBox%3D%220%200%201000%201000%22%3E%0A%3Cdefs%3E%0A%3CclipPath%20id%3D%22clip_1%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C0%2C1000%29%22%20d%3D%22M0%201000H1000V0H0Z%22%2F%3E%0A%3C%2FclipPath%3E%0A%3C%2Fdefs%3E%0A%3Cg%3E%0A%3Cg%20clip-path%3D%22url%28%23clip_1%29%22%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C347.1404%2C433.73463%29%22%20d%3D%22M0%200C-7.852%200-15.866-3.437-22.902-10.472L-24.701-12.272%20124.762-161.735C132.287-169.259%20139.322-172.369%20146.848-172.368%20154.7-172.368%20162.714-168.603%20169.585-161.733L171.385-159.932%2021.922-10.469C14.561-3.108%207.525%200%200%200%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C300.751%2C556.5563%29%22%20d%3D%22M0%200C-7.852%200-15.866-3.437-22.902-10.472L-24.701-12.272%2051.917-88.89C59.442-96.414%2066.477-99.524%2074.003-99.523%2081.855-99.523%2089.869-95.758%2096.74-88.888L98.54-87.087%2021.922-10.469C14.561-3.108%207.525%200%200%200%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C788.1422%2C388.88233%29%22%20d%3D%22M0%200C3.244%207.151%203.426%2015.869-.074%2025.182L-.969%2027.564-51.257%208.667C-61.218%204.924-66.956-.198-70.065-7.052-73.309-14.203-73.193-23.056-69.775-32.152L-68.879-34.535-18.592-15.638C-8.847-11.976-3.109-6.852%200%200M-49.957%20161.578C-53.145%20164.856-57.516%20166.586-61.977%20166.586-66.53%20166.586-70.81%20164.856-74.089%20161.578-77.274%20158.39-79.005%20154.111-79.005%20149.558-79.459%20140.088-81.918%20130.801-86.198%20122.241-94.576%20106.215-108.962%2098.475-130.178%2098.475-164.416%2098.475-191.003%2082.996-205.026%2054.951-211.4%2041.93-214.952%2027.725-215.317%2013.247-215.317%208.785-213.586%204.415-210.308%201.228-207.12-1.959-202.841-3.78-198.288-3.78-193.826-3.78-189.456-1.959-186.269%201.228-183.082%204.415-181.261%208.785-181.261%2013.247-180.806%2022.808-178.347%2032.096-174.068%2040.564-165.69%2056.59-151.395%2064.42-130.178%2064.42-62.798%2064.42-44.95%20120.056-44.95%20149.558-44.95%20154.111-46.772%20158.39-49.957%20161.578M-125.626-227.778C-126.172-228.416-126.9-228.871-127.72-229.144L-233.982-267.843-383.86-322.294-419.19-335.134-537.837-378.203C-538.747-378.567-539.748-378.658-540.66-378.476-541.66-378.203-542.481-377.748-543.209-377.019-543.846-376.382-544.392-375.471-544.575-374.561-544.757-373.65-544.666-372.649-544.392-371.738L-501.232-253.092-488.394-217.762-446.781-103.122-434.032-67.793-395.334%2038.287C-394.97%2039.107-394.514%2039.835-393.876%2040.382-393.24%2040.928-392.42%2041.384-391.6%2041.475-391.235%2041.565-390.781%2041.565-390.417%2041.475-389.779%2041.565-389.141%2041.384-388.504%2041.11-387.868%2040.837-387.321%2040.473-386.865%2040.018L-125.99-220.858C-125.352-221.495-124.896-222.224-124.624-222.953-124.351-223.772-124.351-224.591-124.442-225.502-124.624-226.322-124.988-227.05-125.626-227.778M-92.118-213.392C-93.938-207.018-97.307-201.281-102.042-196.637L-362.736%2064.42C-367.471%2069.064-373.207%2072.433-379.49%2074.255-385.865%2076.167-392.511%2076.349-398.976%2074.892-405.441%2073.526-411.36%2070.43-416.367%2066.151-421.284%2061.78-425.109%2056.226-427.294%2050.034L-576.444-360.083C-578.538-366.001-579.268-372.284-578.447-378.567-577.628-384.759-575.26-390.678-571.709-395.868-568.159-401.058-563.333-405.246-557.777-408.16-552.224-411.074-546.031-412.622-539.748-412.713-535.104-412.713-530.552-411.894-526.181-410.255L-116.247-261.196C-110.055-258.92-104.5-255.095-100.129-250.178-95.85-245.17-92.846-239.251-91.388-232.787-90.023-226.413-90.205-219.675-92.118-213.392%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C531.3718%2C207.1936%29%22%20d%3D%22M0%200C-5.552%205.552-13.649%208.789-23.599%208.789H-26.144V-72.249C-26.144-82.89-23.367-90.064-18.045-95.384-12.493-100.937-4.164-103.942%205.552-103.942H8.098V-22.904C8.098-12.494%205.321-5.321%200%200%22%2F%3E%0A%3Cpath%20transform%3D%22matrix%281%2C0%2C0%2C-1%2C764.0338%2C551.4485%29%22%20d%3D%22M0%200C7.852%200%2015.866%203.437%2022.902%2010.472L24.701%2012.272-32.601%2069.574C-40.126%2077.099-47.161%2080.208-54.687%2080.207-62.539%2080.207-70.553%2076.443-77.424%2069.572L-79.224%2067.772-21.922%2010.469C-14.561%203.108-7.525%200%200%200%22%2F%3E%0A%3C%2Fg%3E%0A%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" alt="" width="84" height="84">
-  <span class="mo-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span>
-  <p class="st title" id="payok-t" data-k="payok_t">Payment successful</p>
-  <p class="sd body num" id="payok-d" style="color:var(--ink-soft)"></p>
-  <button class="btn ghost block" id="btn-payok-pdf" type="button" data-k="pay_receipt_pdf">Download PDF receipt</button>
-  <button class="btn block" data-close data-k="done">Done</button>
+<div class="sheet" id="sh-sham-checkout" role="dialog" aria-modal="true" aria-labelledby="sham-title">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="sham-heading">
+    <img id="sham-logo" class="pay-brand" width="46" height="46" alt="">
+    <h2 class="st" id="sham-title" data-k="pay_sham_title">Confirm with Sham Cash</h2>
+  </div>
+  <p class="sd" id="sham-note"></p>
+  <form id="sham-form" autocomplete="off">
+    <div id="sham-account-step">
+      <label for="sham-account" data-k="pay_sham_account">Sham Cash account number</label>
+      <input id="sham-account" class="imp-field num" inputmode="numeric" dir="ltr" maxlength="19" placeholder="0000 0000 0000 0000">
+      <label id="sham-save-option"><input id="sham-save" type="checkbox"> <span data-k="pay_save_account">Save account</span></label>
+    </div>
+    <div id="sham-otp-step" hidden>
+      <div class="otp6" id="sham-otp" role="group" aria-labelledby="sham-note" dir="ltr"></div>
+      <p class="cap" data-k="pay_sham_five_demo">Demo. Enter any 5-digit code.</p>
+    </div>
+    <p id="sham-error" class="login-err" role="alert"></p>
+    <button class="btn block" id="sham-confirm" type="submit" data-k="pay_confirm">Confirm payment</button>
+    <div class="sham-actions">
+      <button class="linklike" type="button" data-close data-k="cancel">Cancel</button>
+      <button class="linklike" id="sham-resend" type="button"></button>
+    </div>
+  </form>
 </div>
 
 <div class="dlg activation-result" id="dlg-subok" role="alertdialog" aria-modal="true" aria-labelledby="subok-t" aria-describedby="subok-d">
   <button class="icobtn" id="subok-close" type="button" aria-label="Close" data-close>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
   </button>
-  <span class="alert-ic" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 12 4 4 8-8"/></svg>
-  </span>
-  <p class="st title" id="subok-t" data-k="subok_t">Activated Successfully</p>
-  <p class="sd body" id="subok-d"></p>
+  <svg class="success-confetti" width="44" height="44" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 26l5-16 12 12-17 5a.7.7 0 0 1-1-1Zm4-10 8 8m-10-3 5 5m6-16c0-3 6-1 6-5m0 9c1-3 4-2 5-4m-9 5 2 2m4 0 2 1m-13-9-1-4m6-2 1 1"/></svg>
+  <span class="success-check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span>
+  <p class="st title" id="subok-t" data-k="pay_bundle_activated">Bundle activated</p>
+  <p class="sd body" id="subok-d" data-k="pay_bundle_ready">Your bundle is now active and ready to use.</p>
+  <button class="btn block" id="subok-home" type="button" data-close data-k="pay_bundle_home">Go back to home page</button>
 </div>
 
 
@@ -2932,12 +3015,18 @@ body.standalone #stage{width:402px!important;height:874px!important;border-radiu
 
 <!-- IMPORTED: RECEIPT -->
 <div class="dlg" id="dlg-receipt" role="dialog" aria-modal="true" aria-labelledby="rc-t">
-  <svg class="checkdraw" id="rc-check" viewBox="0 0 100 100" fill="none"><circle class="circ" cx="50" cy="50" r="48" stroke="#C3D534" stroke-width="5"/><path class="tick" d="M32 51l12 12 24-26" stroke="#23AEB7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  <p class="st title" id="rc-t" data-k="rcpt_t">Payment receipt</p>
-  <div class="rcard" id="rc-body" tabindex="0"></div>
+  <button class="icobtn" id="rc-dismiss" type="button" aria-label="Close" data-close>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="receipt-content">
+    <span class="success-check" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg></span>
+    <h2 class="st" id="rc-t" data-k="rcpt_t">Payment receipt</h2>
+    <p class="rc-amt" id="rc-amount"></p>
+    <div class="rcard" id="rc-body"></div>
+  </div>
   <div class="receipt-actions">
-    <button class="btn ghost" id="btn-rc-dl" type="button" data-k="pay_receipt_pdf">Download PDF receipt</button>
-    <button class="btn" type="button" data-close data-k="close">Close</button>
+    <button class="btn block" id="btn-rc-close" type="button" data-close></button>
+    <button class="linklike" id="btn-rc-dl" type="button" data-k="pay_receipt_pdf">Download PDF receipt</button>
   </div>
 </div>
 
@@ -3072,7 +3161,7 @@ bundles_t:"Bundles",rew_k:"Zain Rewards",rewards_t:"Rewards",pts_l:"points avail
 pay_k:"Recharge",pay_t:"Pay & Recharge",amount:"Amount",syp:"SYP",custom_ph:"Custom amount",method:"Payment method",pay_now:"Pay now",
 more_k:"Account",more_t:"More settings",edit:"Edit",world_t:"Your world",
 confirm:"Confirm",close:"Close",cancel:"Cancel",redeem_btn:"Redeem",prof_t:"Edit profile",prof_name:"Name",save:"Save",
-payok_t:"Payment successful",done:"Done",subok_t:"Activated Successfully",subok_body:"{name} is now active on your line.",
+payok_t:"Payment successful!",done:"Done",subok_t:"Activated Successfully",subok_body:"{name} is now active on your line.",
 tab_home:"Home",tab_bundles:"Bundles",tab_rewards:"Rewards",tab_pay:"Pay",tab_more:"More",
 w_consumer:"Citrus Zing",w_consumer_d:"Everyday you, upgraded",w_business:"Ocean View",w_business_d:"Lines that mean business",
 w_vip:"Royal Lux",w_vip_d:"Luxury comes first",w_her:"Cosmic Dawn",w_her_d:"Made for her",
@@ -3084,7 +3173,11 @@ activation_active:"Already active",activation_active_body:"Sorry, you can’t ac
 activation_balance:"Not enough balance",activation_balance_body:"Sorry, you can’t complete this action.\nPlease top up your balance and try again.",
 activation_credit:"Credit Limit Reached",activation_credit_body:"Sorry, you can’t complete this action.\nPlease make a payment on your account and try again.",
 activation_topup:"Top up",activation_pay_advance:"Pay in advance",
-pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay",pay_issued:"Issued invoices",
+pay_bundle_activated:"Bundle activated",pay_bundle_ready:"Your bundle is now active and ready to use.",pay_bundle_home:"Go back to home page",pay_saved_card:"Saved card",pay_saved_account:"Saved account",pay_save_account:"Save account",pay_sham_account:"Sham Cash account number",pay_sham_account_error:"Enter a 16-digit Sham Cash account number.",pay_otp_title:"Confirm with OTP",pay_otp_prompt:"Enter the verification code to confirm your payment.",pay_paymera_otp_demo:"Demo. Enter any 6-digit code.",pay_sham_five_demo:"Demo. Enter any 5-digit code.",pay_sham_five_invalid:"Enter the 5-digit code.",pay_next:"Continue",
+pay_current_balance:"Current cycle balance",pay_due_status:"Due",pay_required:"Required",pay_overdue_note:"Overdue bills are included in this payment.",pay_overdue_advance:"Pay overdue + advance",pay_billing_cycles:"Billing cycles due",pay_due:"Due",pay_overdue:"Overdue",pay_cycle_count:"{selected} of {total} cycles selected",pay_next_cycle:"Next billing cycle",pay_enter_amount:"Enter amount",pay_sham_title:"Confirm with Sham Cash",pay_sham_demo:"Demo only. Any 6-digit code works. No SMS is sent.",pay_sham_note:"Enter the verification code for the Sham Cash number {number} to confirm this payment.",pay_confirm:"Confirm payment",pay_otp_invalid:"Enter the 6-digit code.",pay_resend:"Resend code",pay_resend_wait:"Resend in {seconds}s",pay_secure:"Secure payment",pay_currency:"Currency",pay_currency_name:"Syrian pound",pay_cvv:"CVV",pay_home:"Back to home",pay_receipt_number:"Receipt no.",pay_receipt_channel:"Channel",pay_app:"Zain app",pay_plan:"Plan",pay_receipt_ready:"Your demo payment is confirmed. Your receipt is ready.",
+pay_history:"History",pay_history_title:"Payment history",pay_segment_pay:"Pay bill",pay_amount_due:"Amount due",pay_bill_details:"Billing details",
+pay_latest_invoice:"Latest invoice",
+pay_history_completed:"Completed",pay_this_month:"This month",pay_issued:"Issued invoices",
 pay_issued_on:"Issued",pay_selected_total:"Selected total",pay_select_all:"Select all",pay_deselect_all:"Clear selection",
 pay_bill_mode:"Payment type",pay_select_invoices:"Select invoices",pay_custom_payment:"Pay a custom amount",pay_account_payment:"Account payment",
 pay_receipt_date:"Date",pay_receipt_line:"Line number",
@@ -3094,7 +3187,7 @@ pay_provider_demo:"Demo checkout. No money will be charged.",pay_demo_done:"Demo
 pay_data_line:"Data",
 b_no_line_offers:"No bundles are available for this line.",
 pay_sham_preview:"This window previews the handoff to the Sham Cash app.",
-pay_use_test_card:"Use test card 4111 1111 1111 1111 and expiry 12/30 only.",pay_use_saved_card:"Use saved test card",pay_save_test_card:"Save test card",
+pay_use_test_card:"Use test card 4111 1111 1111 1111 and expiry 12/30, with any 3-digit CVV.",pay_use_saved_card:"Use saved test card",pay_save_test_card:"Save test card",
 lang_r:"Language",theme_r:"Theme",theme_l:"Light",theme_d:"Dark",theme_mode:"Mode",theme_dark:"Dark mode",theme_dark_s:"Easier on the eyes at night",notif_r:"Notifications",notif_v:"On",
 help_r:"Help & support",about_r:"About Zain Syria",out_r:"Sign out",
 bal_l:"Current balance",valid_l:"Valid for",renews_l:"Renews",
@@ -3129,7 +3222,11 @@ activation_active:"مفعّلة بالفعل",activation_active_body:"عذراً
 activation_balance:"الرصيد غير كافٍ",activation_balance_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى شحن رصيدك والمحاولة مجدداً.",
 activation_credit:"تم بلوغ الحد الائتماني",activation_credit_body:"عذراً، لا يمكنك إتمام هذه العملية.\nيرجى تسديد دفعة على حسابك والمحاولة مجدداً.",
 activation_topup:"اشحن رصيدك",activation_pay_advance:"ادفع مقدماً",
-pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع",pay_issued:"الفواتير الصادرة",
+pay_bundle_activated:"تم تفعيل الباقة",pay_bundle_ready:"باقتك مفعّلة الآن وجاهزة للاستخدام.",pay_bundle_home:"العودة إلى الصفحة الرئيسية",pay_saved_card:"بطاقة محفوظة",pay_saved_account:"حساب محفوظ",pay_save_account:"حفظ الحساب",pay_sham_account:"رقم حساب شام كاش",pay_sham_account_error:"أدخل رقم حساب شام كاش المكوّن من 16 خانة.",pay_otp_title:"التأكيد برمز التحقق",pay_otp_prompt:"أدخل رمز التحقق لتأكيد دفعتك.",pay_paymera_otp_demo:"تجريبي. أدخل أي رمز من 6 أرقام.",pay_sham_five_demo:"تجريبي. أدخل أي رمز من 5 أرقام.",pay_sham_five_invalid:"أدخل الرمز المكوّن من 5 أرقام.",pay_next:"متابعة",
+pay_current_balance:"الرصيد الجاري للدورة الحالية",pay_due_status:"مستحقة",pay_required:"إلزامية",pay_overdue_note:"تشمل هذه الدفعة الفواتير المتأخرة.",pay_overdue_advance:"سداد المتأخرات ودفعة مقدّمة",pay_billing_cycles:"دورات الفوترة المستحقة",pay_due:"الاستحقاق",pay_overdue:"متأخرة",pay_cycle_count:"تم تحديد {selected} من {total} دورات",pay_next_cycle:"دورة الفوترة التالية",pay_enter_amount:"أدخل المبلغ",pay_sham_title:"التأكيد عبر شام كاش",pay_sham_demo:"تجريبي فقط. أدخل أي رمز من 6 أرقام. لن تُرسل رسالة نصية.",pay_sham_note:"أدخل رمز التحقق لرقم شام كاش {number} لتأكيد الدفع.",pay_confirm:"تأكيد الدفع",pay_otp_invalid:"أدخل الرمز المكوّن من 6 أرقام.",pay_resend:"إعادة إرسال الرمز",pay_resend_wait:"إعادة الإرسال خلال {seconds} ث",pay_secure:"دفع آمن",pay_currency:"العملة",pay_currency_name:"ليرة سورية",pay_cvv:"رمز الأمان",pay_home:"العودة إلى الرئيسية",pay_receipt_number:"رقم الإيصال",pay_receipt_channel:"القناة",pay_app:"تطبيق زين",pay_plan:"الباقة",pay_receipt_ready:"تم تأكيد دفعتك التجريبية. إيصالك جاهز.",
+pay_history:"السجل",pay_history_title:"سجل المدفوعات",pay_segment_pay:"دفع الفاتورة",pay_amount_due:"المبلغ المستحق",pay_bill_details:"تفاصيل الفواتير",
+pay_latest_invoice:"آخر فاتورة",
+pay_history_completed:"مكتملة",pay_this_month:"هذا الشهر",pay_issued:"الفواتير الصادرة",
 pay_issued_on:"تاريخ الإصدار",pay_selected_total:"إجمالي الفواتير المحددة",pay_select_all:"تحديد الكل",pay_deselect_all:"إلغاء التحديد",
 pay_bill_mode:"نوع الدفع",pay_select_invoices:"تحديد الفواتير",pay_custom_payment:"دفع مبلغ مخصص",pay_account_payment:"دفعة على الحساب",
 pay_receipt_date:"التاريخ",pay_receipt_line:"رقم الخط",
@@ -3139,7 +3236,7 @@ pay_provider_demo:"دفع تجريبي. لن يُخصم أي مبلغ.",pay_demo
 pay_data_line:"بيانات",
 b_no_line_offers:"لا توجد باقات متاحة لهذا الخط.",
 pay_sham_preview:"تحاكي هذه النافذة التحويل إلى تطبيق شام كاش.",
-pay_use_test_card:"استخدم البطاقة التجريبية 4111 1111 1111 1111 وتاريخ الانتهاء 12/30 فقط.",pay_use_saved_card:"استخدام البطاقة التجريبية المحفوظة",pay_save_test_card:"حفظ البطاقة التجريبية",
+pay_use_test_card:"استخدم البطاقة التجريبية 4111 1111 1111 1111 وتاريخ الانتهاء 12/30 وأي رمز أمان من 3 أرقام.",pay_use_saved_card:"استخدام البطاقة التجريبية المحفوظة",pay_save_test_card:"حفظ البطاقة التجريبية",
 lang_r:"اللغة",theme_r:"المظهر",theme_l:"فاتح",theme_d:"داكن",theme_mode:"الوضع",theme_dark:"الوضع الداكن",theme_dark_s:"أسهل على العينين ليلاً",notif_r:"الإشعارات",notif_v:"مفعّلة",
 help_r:"المساعدة والدعم",about_r:"عن زين سوريا",out_r:"تسجيل الخروج",
 bal_l:"الرصيد الحالي",valid_l:"الصلاحية",renews_l:"يتجدد",
@@ -6534,9 +6631,13 @@ const REWARDS = [
   { id:'r3', n:{en:"Cinema ticket",ar:"تذكرة سينما"}, d:{en:"Partner cinemas, Damascus",ar:"سينمات الشركاء، دمشق"}, c:1500, z:'star' },
   { id:'r4', n:{en:"Coffee voucher",ar:"قسيمة قهوة"}, d:{en:"Partner cafés",ar:"مقاهي الشركاء"}, c:400, z:'gift' },
   { id:'r5', n:{en:"Roaming day pass",ar:"باقة تجوال يومية"}, d:{en:"1 GB roaming, 24h",ar:"١ غيغا تجوال، ٢٤ ساعة"}, c:1200, z:'globe' }];
+const PAY_METHOD_ICONS = {
+  paymera: 'data:image/webp;base64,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',
+  shamcash: 'data:image/webp;base64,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',
+};
 const METHODS = [
-  { id:'shamcash', n:{en:'Sham Cash',ar:'شام كاش'}, z:'wallet' },
-  { id:'paymera', n:{en:'Paymera',ar:'بيميرا'}, z:'phone' }
+  { id:'paymera', n:{en:'Paymera',ar:'بيميرا'} },
+  { id:'shamcash', n:{en:'Sham Cash',ar:'شام كاش'} }
 ];
 const NOTIFS = [
   { t:{en:"Weekend gift is here",ar:"هدية نهاية الأسبوع وصلت"}, s:{en:"Claim your free 2 GB before Sunday.",ar:"استلم ٢ غيغا المجانية قبل الأحد."} },
@@ -6552,7 +6653,7 @@ const WORLD_STRIP = {
 const S = {
   world: 'consumer', theme: 'light', tab: 'home',
   points: 2450, balance: 18450, authed: false, pendingTopup: null, /* v58: Recognition — bundle awaiting top-up after insufficient balance */
-  payAmt: 10000, method: 'shamcash', bFilter: 'all',
+  payAmt: 10000, method: 'paymera', bFilter: 'all',
   usage: { data: [8.4, 12, 'GB'], min: [320, 500, ''], sms: [45, 100, ''] },
 };
 const stage = () => document.getElementById('stage');
@@ -6566,7 +6667,6 @@ function syncZmojiTones() {
   const set = (id, key) => { const el = $(id); if (el) el.src = ZI(key); };
   set('ob-z0', 'planet'); set('ob-z1', 'rocket'); set('ob-z2', 'shooting_star');
   set('pts-zmoji', 'gift'); set('pay-zmoji', 'wallet');
-  set('payok-zm', 'party');
   if (window.__syncCornerTones) window.__syncCornerTones();
 }
 
@@ -8187,7 +8287,7 @@ function renderAmtChips() {
   syncPayPending();
   const h = $('amt-chips'); h.innerHTML = '';
   $('pay-amt').textContent = fmtN(S.payAmt);
-  [5000, 10000, 20000, 50000].forEach(a => {
+  [10000, 20000, 50000].forEach(a => {
     const b = document.createElement('button');
     b.className = 'chip' + (S.payAmt === a ? ' on' : '');
     b.innerHTML = `<span class="num">${fmtN(a)}</span>`;
@@ -8198,14 +8298,25 @@ function renderAmtChips() {
 function renderMethods() {
   const host = $('methods');
   host.replaceChildren();
+  const saved = savedPaymentMethods();
+  if (S.useSavedMethod && !saved[S.method]) S.useSavedMethod = false;
   for (const method of METHODS) {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'method card' + (S.method === method.id ? ' on' : '');
-    button.innerHTML = `<span class="mi"><img alt="" width="24" height="24" src="${ZI(method.z)}"></span><span class="mt">${B(method.n)}</span><span class="radio" aria-hidden="true"></span>`;
-    button.setAttribute('aria-pressed', S.method === method.id);
-    button.onclick = () => { S.method = method.id; renderMethods(); host.children[METHODS.indexOf(method)].focus(); };
-    host.append(button);
+    for (const useSaved of saved[method.id] ? [false,true] : [false]) {
+      const button = document.createElement('button');
+      const selected = S.method === method.id && Boolean(S.useSavedMethod) === useSaved;
+      button.type = 'button';
+      button.className = 'method card' + (selected ? ' on' : '');
+      button.innerHTML = `<img class="pay-brand" alt="" width="44" height="44" src="${PAY_METHOD_ICONS[method.id]}"><span class="mt">${B(method.n)}${useSaved ? `<small>${T(method.id === 'paymera' ? 'pay_saved_card' : 'pay_saved_account')} <bdi>•••• ${saved[method.id]}</bdi></small>` : ''}</span><span class="radio" aria-hidden="true"></span>`;
+      button.setAttribute('aria-pressed', String(selected));
+      button.onclick = () => {
+        S.method = method.id;
+        S.useSavedMethod = useSaved;
+        const index = [...host.children].indexOf(button);
+        renderMethods();
+        host.children[index].focus();
+      };
+      host.append(button);
+    }
   }
 }
 
@@ -8308,7 +8419,7 @@ function openSheet(el, trigger) {
   setTimeout(() => {
     if (openEl !== el) return;
     if (f) f.focus({ preventScroll: true });
-    else { el.tabIndex = -1; el.focus({ preventScroll: true }); }
+    else if (!el.contains(document.activeElement)) { el.tabIndex = -1; el.focus({ preventScroll: true }); }
   }, 120);
 }
 function activationResultOpen() {
@@ -8324,9 +8435,9 @@ function closeOverlays(silent) {
     if (activationResultOpen()) setActivationBackgroundInert(false);
     const el = openEl; openEl = null;
     if (pendingBundleActivation?.sheet === el) pendingBundleActivation.cancel();
-    if (el.id === 'sh-provider-checkout') {
-      pendingPayment = null;
-      $('provider-frame').removeAttribute('srcdoc');
+    if (el.id === 'sh-provider-checkout' || el.id === 'sh-sham-checkout') {
+      cancelPayment();
+      if (el.id === 'sh-provider-checkout') $('provider-frame').removeAttribute('srcdoc');
     }
     if (el.id === 'sh-mvp-otp') {
       AUTH.otpLive = false;
@@ -8661,8 +8772,8 @@ function openBundleActivationError(outcome, name) {
     openHistory();
   });
 }
-function openBundleActivationSuccess(name) {
-  $('subok-d').textContent = T('subok_body').replace('{name}', () => name);
+function openBundleActivationSuccess() {
+  $('subok-home').onclick = () => goTab('home');
   $('subok-close').setAttribute('aria-label', T('close'));
   openSheet($('dlg-subok'));
 }
@@ -8851,7 +8962,7 @@ function openBundle(bd, onActivated) {
       if (!S.activeBundle) S.activeBundle = { id: 'sub', days: 30 };
       renderBundles();
       renderHistory();
-      openBundleActivationSuccess(B(bd.n));
+      openBundleActivationSuccess();
     });
   };
 }
@@ -8925,7 +9036,7 @@ function openService(svc) {
         return;
       }
       if (lt !== 'Postpaid') S.balance -= price;
-      openBundleActivationSuccess(B(svc.n));
+      openBundleActivationSuccess();
     });
   };
 }
@@ -9523,18 +9634,65 @@ function bindPay() {
   };
   $('seg-payment').onclick = () => { S.paySeg = paymentSegment(); impRenderPaySeg(); };
   $('seg-history').onclick = () => { S.paySeg = 'history'; impRenderPaySeg(); };
-  $('pane-bill').querySelectorAll('[name="pay-bill-mode"]').forEach(radio => {
-    radio.onchange = () => { billPayMode = radio.value; syncBillPayment(); };
-  });
+  $('btn-bill-expand').onclick = event => {
+    const details = $('bill-details');
+    details.hidden = !details.hidden;
+    event.currentTarget.setAttribute('aria-expanded', String(!details.hidden));
+  };
   $('pay-account-amount').oninput = event => {
     event.target.value = arToLatin(event.target.value).replace(/\D/g,'').slice(0,7);
     syncBillPayment();
   };
-  $('pay-select-all').onclick = () => {
-    const bills = outstandingInvoices();
-    selectedInvoices = new Set(bills.every(bill => selectedInvoices.has(bill.id)) ? [] : bills.map(bill => bill.id));
-    renderBillLines();
+  $('sham-logo').src = PAY_METHOD_ICONS.shamcash;
+  $('sham-account').oninput = event => {
+    const digits = arToLatin(event.target.value).replace(/\D/g,'').slice(0,16);
+    event.target.value = digits.match(/.{1,4}/g)?.join(' ') || '';
   };
+  const boxes = Array.from({length:5}, (_, i) => {
+    const field = document.createElement('input');
+    field.className = 'otp';
+    field.inputMode = 'numeric';
+    field.maxLength = 1;
+    field.setAttribute('aria-label', String(i + 1));
+    return field;
+  });
+  $('sham-otp').append(...boxes);
+  wireBoxes(boxes);
+  $('sham-resend').onclick = () => {
+    clearBoxes(boxes);
+    $('sham-error').textContent = '';
+    startShamResend();
+    boxes[0].focus();
+  };
+  $('sham-form').onsubmit = event => {
+    event.preventDefault();
+    const transaction = pendingPayment;
+    if (!transaction || transaction.method !== 'shamcash' || $('sham-confirm').disabled) return;
+    if (!$('sham-account-step').hidden) {
+      const account = arToLatin($('sham-account').value).replace(/\D/g,'');
+      if (account.length !== 16) {
+        $('sham-error').textContent = T('pay_sham_account_error');
+        $('sham-account').focus();
+        return;
+      }
+      transaction.shamSuffix = account.slice(-4);
+      transaction.saveSham = $('sham-save').checked;
+      $('sham-account').value = '';
+      showShamOtp(transaction.shamSuffix);
+      return;
+    }
+    if (!boxes.every(box => /^\d$/.test(box.value))) {
+      $('sham-error').textContent = T('pay_sham_five_invalid');
+      boxes.find(box => !/^\d$/.test(box.value)).focus();
+      return;
+    }
+    $('sham-error').textContent = '';
+    setPaymentBusy($('sham-confirm'), true);
+    paymentConfirmTimer = setTimeout(() => completePayment(transaction, transaction.saveSham ? transaction.shamSuffix : ''), RM.on ? 80 : 850);
+  };
+  $('btn-rc-close').addEventListener('click', event => {
+    if (event.currentTarget.dataset.home === 'true') goTab('home');
+  });
 
 }
 
@@ -10208,23 +10366,31 @@ function placeSegPill(seg, pill, btn) {
 }
 const PAY_STORAGE = 'zain_demo_payments_v1';
 let paymentHistory = [];
-let savedTestCard = false;
-let selectedInvoices = new Set();
-let billPayMode = 'invoices';
+let paymentMethodsByOwner = {};
+const excludedInvoices = new Set();
 let pendingPayment = null;
+let paymentConfirmTimer;
+let shamResendTimer;
 try {
   const saved = JSON.parse(localStorage.getItem(PAY_STORAGE) || '{}');
   if (Array.isArray(saved.history)) paymentHistory = saved.history;
-  savedTestCard = saved.savedTestCard === true;
+  paymentMethodsByOwner = saved.methods || {};
+  if (saved.savedTestCard === true && !paymentMethodsByOwner['']) paymentMethodsByOwner[''] = {paymera:'1111'};
 } catch {}
+function savedPaymentMethods() {
+  const owner = paymentMethodsByOwner[normNum(AUTH.number || '')] || {};
+  // Keep only the display suffix for each demo method.
+  return Object.fromEntries(METHODS.flatMap(({id}) => /^\d{4}$/.test(owner[id] || '') ? [[id,owner[id]]] : []));
+}
 function savePayments() {
-  try { localStorage.setItem(PAY_STORAGE, JSON.stringify({history:paymentHistory,savedTestCard})); } catch {}
+  try { localStorage.setItem(PAY_STORAGE, JSON.stringify({history:paymentHistory,methods:paymentMethodsByOwner})); } catch {}
 }
 function paymentSegment() { return b4LineType() === 'Prepaid' ? 'recharge' : 'bill'; }
+const DEMO_INVOICE_AMOUNTS = {Postpaid:[12500,14800],ADSL:[18000,18000],Speed:[9900,11900]};
 function issuedInvoices() {
   const type = b4LineType();
   if (type === 'Prepaid') return [];
-  const amounts = {Postpaid:[12500,14800],ADSL:[18000,18000],Speed:[9900,11900]}[type];
+  const amounts = DEMO_INVOICE_AMOUNTS[type];
   const now = new Date();
   return amounts.map((amount,index) => {
     const issued = new Date(now.getFullYear(), now.getMonth() - index - 1, 21, 12);
@@ -10236,48 +10402,85 @@ function outstandingInvoices() {
   const paid = new Set(paymentHistory.filter(entry => entry.line === currentLineKey()).flatMap(entry => entry.invoices));
   return issuedInvoices().filter(invoice => !paid.has(invoice.id));
 }
-function selectedBillAmount() {
-  return outstandingInvoices().reduce((sum,bill) => sum + (selectedInvoices.has(bill.id) ? bill.amount : 0),0);
+function billCycleLabel(date) {
+  return new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG' : 'en-GB', {month:'long',year:'numeric',timeZone:'UTC'})
+    .format(new Date(date + 'T12:00:00Z'));
 }
-function syncBillPayment() {
-  const custom = billPayMode === 'account';
-  const amount = custom ? Number($('pay-account-amount').value) : selectedBillAmount();
-  $('pay-invoices-pane').hidden = custom;
-  $('pay-account-pane').hidden = !custom;
-  $('pane-bill').querySelectorAll('[name="pay-bill-mode"]').forEach(radio => { radio.checked = radio.value === billPayMode; });
-  $('pay-bill-total-label').textContent = T(custom ? 'amount' : 'pay_selected_total');
-  $('bill-total').textContent = fmtN(amount);
-  if (paymentSegment() === 'bill') $('btn-pay').disabled = amount <= 0;
+function billDueDate(date) {
+  const [year,month] = date.split('-').map(Number);
+  return new Date(Date.UTC(year, month + 1, 0)).toISOString().slice(0, 10);
+}
+function isOverdueBill(bill, now = new Date()) {
+  const end = billDueDate(bill.date);
+  const [year, month, day] = end.split('-').map(Number);
+  return now >= new Date(year, month - 1, day + 1);
+}
+function billPaymentQuote(bills) {
+  const overdue = bills.filter(bill => isOverdueBill(bill));
+  const advance = Number($('pay-account-amount').value);
+  const selected = bills.filter(bill => overdue.includes(bill) || !excludedInvoices.has(bill.id));
+  const invoices = advance > 0 ? overdue : selected;
+  return {advance, invoices, overdue, amount:invoices.reduce((sum,bill) => sum + bill.amount, advance)};
+}
+// The demo accrues the recurring charge across the current billing month.
+function currentCycleBalance(type, now) {
+  const monthlyRate = type === 'Postpaid' ? planById('p792').price : DEMO_INVOICE_AMOUNTS[type]?.[0] ?? 0;
+  const days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  return Math.round(monthlyRate * now.getDate() / days);
+}
+function syncBillPayment(bills = outstandingInvoices()) {
+  const {advance, invoices, overdue, amount} = billPaymentQuote(bills);
+  const isBill = paymentSegment() === 'bill';
+  $('pay-bill-count').textContent = T('pay_cycle_count').replace('{selected}', fmtN(invoices.length)).replace('{total}', fmtN(bills.length));
+  $('pay-overdue-note').hidden = !(advance > 0 && overdue.length);
+  $('bill-lines').querySelectorAll('input:not(:disabled)').forEach(input => {
+    input.checked = !advance && !excludedInvoices.has(input.value);
+  });
+  const button = $('btn-pay');
+  button.dataset.payLabel = T(isBill ? 'pay_segment_pay' : 'pay_now');
+  if (button.classList.contains('activation-pending')) return;
+  button.textContent = button.dataset.payLabel;
+  button.disabled = isBill && amount <= 0;
 }
 function renderBillLines() {
   const bills = outstandingInvoices();
+  $('bill-due-amt').textContent = fmtN(bills.reduce((sum,bill) => sum + bill.amount, 0));
+  const now = new Date();
+  const nextCycle = new Date(Date.UTC(now.getFullYear(), now.getMonth() + 1, 1)).toISOString().slice(0, 10);
+  const type = b4LineType();
+  $('pay-bill-plan').textContent = paymentPlanName(type);
+  $('pay-current-amount').textContent = fmtN(currentCycleBalance(type, now));
+  $('pay-bill-cycle-text').textContent = T('pay_next_cycle') + ' · ' + hDate(nextCycle);
+  const expand = $('btn-bill-expand');
+  expand.hidden = !bills.length;
+  $('bill-details').hidden = bills.length > 0 && expand.getAttribute('aria-expanded') !== 'true';
+  $('pay-invoices-pane').hidden = !bills.length;
   const host = $('bill-lines');
   host.replaceChildren();
-  $('pay-select-all').hidden = !bills.length;
-  $('pay-select-all').textContent = T(bills.every(bill => selectedInvoices.has(bill.id)) ? 'pay_deselect_all' : 'pay_select_all');
-  for(const bill of bills){
+  for (const bill of bills.slice().reverse()) {
+    const required = isOverdueBill(bill, now);
     const row = document.createElement('label');
-    row.className = 'card pay-invoice';
+    row.className = required ? 'card pay-invoice bill-required' : 'card pay-invoice';
     const input = document.createElement('input');
     input.type = 'checkbox';
-    input.checked = selectedInvoices.has(bill.id);
+    input.value = bill.id;
+    input.checked = required || !excludedInvoices.has(bill.id);
+    input.disabled = required;
     input.addEventListener('change', () => {
-      if(input.checked) selectedInvoices.add(bill.id);
-      else selectedInvoices.delete(bill.id);
-      $('pay-select-all').textContent = T(bills.every(entry => selectedInvoices.has(entry.id)) ? 'pay_deselect_all' : 'pay_select_all');
-      syncBillPayment();
+      if (required) return;
+      $('pay-account-amount').value = '';
+      if (input.checked) excludedInvoices.delete(bill.id);
+      else excludedInvoices.add(bill.id);
+      syncBillPayment(bills);
     });
+    const due = billDueDate(bill.date);
+    const status = required ? T('pay_overdue') + ' · ' + T('pay_required') : T('pay_due_status');
+    const badge = `<small class="bill-status${required ? ' bill-overdue' : ''}">${status}</small>`;
     row.append(input);
-    row.insertAdjacentHTML('beforeend', `<span><bdi>${bill.id}</bdi><small>${T('pay_issued_on')} ${hDate(bill.date)}</small></span><strong>${fmtN(bill.amount)} ${T('syp')}</strong>`);
+    row.insertAdjacentHTML('beforeend', `<span><strong>${billCycleLabel(bill.date)}</strong>${badge}<small>${T('pay_due')} ${hDate(due)}</small></span><strong>${fmtN(bill.amount)} ${T('syp')}</strong>`);
     host.append(row);
   }
-  if (!bills.length) {
-    const empty = document.createElement('p');
-    empty.className = 'sd';
-    empty.textContent = T('pay_no_invoices');
-    host.append(empty);
-  }
-  syncBillPayment();
+  syncBillPayment(bills);
 }
 function paymentDate(entry, includeTime = false) {
   if (!Number.isFinite(entry.paidAt)) return hDate(entry.date);
@@ -10288,43 +10491,86 @@ function paymentDate(entry, includeTime = false) {
 function paymentKindLabel(kind) {
   return T({bill:'pay_invoice_payment', account:'pay_account_payment', recharge:'pay_seg_re'}[kind]);
 }
+function paymentPlanName(type) {
+  if (type === 'Postpaid') return B(planById('p792').n);
+  if (type === 'Speed') return T('pay_data_line');
+  return type === 'Prepaid' ? T('prepaid') : type;
+}
 function paymentReceipt(entry, number) {
+  const cycles = entry.invoices.map(id => {
+    const match = /^INV-(\d{4})(0[1-9]|1[0-2])-/.exec(id);
+    return match ? billCycleLabel(match[1] + '-' + match[2] + '-01') : id;
+  });
   const rows = [
     [T(Number.isFinite(entry.paidAt) ? 'rcpt_date' : 'pay_receipt_date'), paymentDate(entry, true)],
-    [T('rcpt_amount'), fmtN(entry.amount) + ' ' + T('syp')],
-    [T('pay_bill_mode'), paymentKindLabel(entry.kind)],
-    [T('pay_receipt_line'), number],
-    [T('method'), B(METHODS.find(method => method.id === entry.method)?.n)]
+    [T('pay_billing_cycles'), cycles.join(LANG === 'ar' ? '، ' : ', ') || '—'],
+    [T('rcpt_txn'), entry.id || '—'],
+    [T('method'), B(METHODS.find(method => method.id === entry.method)?.n)],
+    [T('pay_receipt_line'), number]
   ];
-  if (entry.id) rows.push([T('rcpt_txn'), entry.id]);
-  rows.push(...entry.invoices.map(id => [T('pay_issued'), id]));
-  rows.push([T('rcpt_words'), wordsCur(entry.amount)]);
-  return {id:entry.id, title:T('rcpt_t'), sub:T('pay_demo_done'), rows};
+  return {id:entry.id, title:T('rcpt_t'), amount:fmtN(entry.amount) + ' ' + T('syp'), rows};
+}
+const PAY_HISTORY_ICONS = {
+  recharge:'<path d="M12 3v10m-5-4 5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  bill:'<path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm8 0v4h4m-9 6h6m-6 4h6"/>',
+  empty:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+function paymentHistoryIcon(kind) {
+  return `<span class="pay-history-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${PAY_HISTORY_ICONS[kind]}</svg></span>`;
 }
 function renderPaymentHistory() {
+  const line = currentLineKey();
+  const number = S.lines[S.curLine];
+  const rows = paymentHistory.filter(entry => entry.line === line);
   const host = $('pay-history-list');
   host.replaceChildren();
-  for(const entry of paymentHistory.filter(payment => payment.line === currentLineKey())){
+  if (!rows.length) {
+    const empty = document.createElement('div');
+    empty.className = 'card pay-history-empty';
+    empty.innerHTML = paymentHistoryIcon('empty') + '<p></p>';
+    empty.lastElementChild.textContent = T('pay_no_history');
+    host.append(empty);
+    return;
+  }
+  const formatMonth = new Intl.DateTimeFormat(LANG === 'ar' ? 'ar-EG' : 'en-GB', {month:'long',year:'numeric'});
+  const currentMonth = formatMonth.format(Date.now());
+  let previousMonth;
+  for (const entry of rows) {
+    const paidAt = Number.isFinite(entry.paidAt) ? entry.paidAt : Date.parse(entry.date + 'T12:00:00');
+    const month = Number.isFinite(paidAt) ? formatMonth.format(paidAt) : '';
+    if (month && month !== previousMonth) {
+      const heading = document.createElement('h3');
+      heading.className = 'micro pay-history-month';
+      heading.textContent = month === currentMonth ? T('pay_this_month') : month;
+      host.append(heading);
+    }
+    previousMonth = month;
+    const recharge = entry.kind === 'recharge';
+    const method = METHODS.find(method => method.id === entry.method);
     const item = document.createElement('button');
     item.type = 'button';
-    item.className = 'card pay-invoice';
-    const body = document.createElement('div');
-    const title = document.createElement('strong');
-    const detail = document.createElement('small');
-    const amount = document.createElement('strong');
-    title.textContent = paymentKindLabel(entry.kind);
-    detail.textContent = [B(METHODS.find(method => method.id === entry.method)?.n),paymentDate(entry),...entry.invoices].filter(Boolean).join(' · ');
-    amount.textContent = fmtN(entry.amount) + ' ' + T('syp');
-    body.append(title,detail);
-    item.append(body,amount);
-    item.onclick = () => showReceipt(paymentReceipt(entry, S.lines[S.curLine]));
+    item.className = 'card pay-invoice pay-history-row';
+    item.innerHTML = paymentHistoryIcon(recharge ? 'recharge' : 'bill') +
+      '<div><strong></strong><div class="pay-history-meta"></div></div><div class="pay-history-total"><strong></strong><small></small></div>';
+    item.querySelector('strong').textContent = paymentKindLabel(entry.kind);
+    const meta = item.querySelector('.pay-history-meta');
+    if (method) {
+      const brand = document.createElement('img');
+      brand.className = 'pay-brand';
+      brand.alt = '';
+      brand.width = brand.height = 18;
+      brand.src = PAY_METHOD_ICONS[method.id];
+      meta.append(brand, B(method.n) + ' · ');
+    }
+    const displayNumber = document.createElement('bdi');
+    displayNumber.textContent = number;
+    meta.append(displayNumber, ' · ' + paymentDate(entry));
+    const total = item.querySelector('.pay-history-total strong');
+    total.classList.toggle('recharge', recharge);
+    total.textContent = (recharge ? '+' : '') + fmtN(entry.amount) + ' ' + T('syp');
+    item.querySelector('small').textContent = T('pay_history_completed');
+    item.onclick = () => showReceipt(paymentReceipt(entry, number));
     host.append(item);
-  }
-  if (!host.children.length) {
-    const empty = document.createElement('p');
-    empty.className = 'sd';
-    empty.textContent = T('pay_no_history');
-    host.append(empty);
   }
 }
 function impRenderPaySeg() {
@@ -10346,8 +10592,8 @@ function impRenderPaySeg() {
   $('pane-bill').hidden = isHistory || current !== 'bill';
   $('pane-payment-history').hidden = !isHistory;
   $('pay-method-sec').hidden = isHistory;
-  if (current === 'recharge') $('btn-pay').disabled = false;
   renderBillLines();
+  renderMethods();
   renderPaymentHistory();
   syncPayPending();
   placeSegPill($('pay-seg'), $('pay-segpill'), $(isHistory ? 'seg-history' : 'seg-payment'));
@@ -10357,115 +10603,212 @@ function payTab(seg) {
   goTab('pay');
   impRenderPaySeg();
 }
-function paymentPreviewDocument(transaction, framed) {
-  const paymera = transaction.method === 'paymera';
-  const details = {
-    id: transaction.id, framed, paymera, savedTestCard, method: B(METHODS.find(entry => entry.id === transaction.method).n),
-    error:T('pay_use_test_card')
-  };
+function paymentPreviewDocument(transaction) {
+  const saved = Boolean(transaction.savedSuffix);
   return `<!doctype html><html lang="${LANG}" dir="${LANG === 'ar' ? 'rtl' : 'ltr'}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${details.method}</title><style>
-    *{box-sizing:border-box}body{margin:0;background:#f1f7f5;color:#123238;font:15px/1.5 system-ui,sans-serif}
-    main{max-width:460px;margin:0 auto;padding:18px}h1{font-size:23px;margin:2px 0 8px}p{margin:0 0 12px}
-    .amount{background:#dceeea;border-radius:12px;padding:12px;margin:12px 0}.amount strong{font-size:22px}
-    form{display:grid;gap:12px}label{display:block}input:not([type=checkbox]){width:100%;margin-top:4px;padding:9px;border:1px solid #9bb9b4;border-radius:7px;font:inherit}
-    button{font:inherit;font-weight:650;border:0;border-radius:9px;padding:10px;background:#00666d;color:white;cursor:pointer}
-    button[type=button]{color:#00565b;background:#dceeea}[hidden]{display:none!important}.warning{color:#7a2c15;font-size:13px}
-  </style><main><h1>${details.method}</h1><p class="warning">${T('pay_provider_demo')}</p>
-    <p>${T('line_t')} <bdi>${transaction.number}</bdi></p>
-    <p class="amount">${T('amount')} <strong><bdi>${fmtN(transaction.amount)} ${T('syp')}</bdi></strong></p>
+  <title>Paymera</title><style>
+    *{box-sizing:border-box}body{margin:0;background:linear-gradient(#10163f,#090d28);color:#fff;font:14px/1.5 system-ui,sans-serif}
+    main{padding:14px 20px 20px}.grab{width:36px;height:5px;border-radius:20px;margin:0 auto 15px;background:#627480}
+    header{display:flex;align-items:center;gap:10px;margin-bottom:26px}header img{border-radius:11px}
+    h1{font-size:19px;margin:0;line-height:1.2}.badge{margin-inline-start:auto;border:1px solid #474e6e;border-radius:20px;padding:4px 10px;font-size:12px}
+    .muted,dt,label{color:#b0bbd8}.secure{display:block;font-size:12px}
+    dl{margin:0 0 16px}.row{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-block-start:1px solid #2e3658}.row:last-child{border-block-end:1px solid #2e3658}
+    dd{margin:0;font-weight:800}label{display:block}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    input:not([type=checkbox]){width:100%;margin-top:5px;height:50px;padding:0 13px;border:1px solid #48506f;border-radius:13px;font:inherit;font-weight:700;color:white;background:#1a203f}
+    input:focus-visible,button:focus-visible{outline:2px solid #2dde83;outline-offset:1px}
+    h2{font-size:20px;margin:12px 0 6px}.otp-prompt{font-size:14px;margin-bottom:12px}
+    #paymera-otp{text-align:center;letter-spacing:.34em;font-size:20px}
+    p{margin:5px 0;font-size:12px}.stored{margin:12px 0}.warning{min-height:17px;color:#ffadad}
+    button{position:relative;overflow:hidden;width:100%;height:50px;margin-top:9px;border:0;border-radius:14px;background:#21c562;color:#0b2412;font:inherit;font-weight:800;cursor:pointer}
+    button[type=button]{color:#e0e5f7;background:#23294d}[hidden]{display:none!important}
+    button[aria-busy=true] .label{visibility:hidden}.dots{display:none;position:absolute;inset:0;align-items:center;justify-content:center;gap:7px}
+    button[aria-busy=true] .dots{display:flex}.dots i{width:8px;height:8px;border-radius:50%;background:#102346}
+    @media(prefers-reduced-motion:no-preference){
+      button[aria-busy=true]::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#ffffff70,transparent);animation:sweep 1.2s ease-in-out infinite}
+      .dots i{animation:bounce 1.2s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.12s}.dots i:nth-child(3){animation-delay:.24s}
+      @keyframes sweep{from{transform:translateX(-100%)}65%,to{transform:translateX(100%)}}
+      @keyframes bounce{22%{transform:translateY(-4px)}43%,to{transform:none;opacity:.5}}
+    }
+  </style><main><div class="grab"></div>
+    <header><img src="${PAY_METHOD_ICONS.paymera}" width="38" height="38" alt=""><div><h1>Paymera</h1><span class="secure muted">${T('pay_secure')}</span></div><span class="badge muted">${LANG === 'ar' ? 'تجريبي' : 'Demo'}</span></header>
+    <dl id="payment-summary" ${saved ? 'hidden' : ''}><div class="row"><dt>${T('amount')}</dt><dd><bdi>${new Intl.NumberFormat(LANG === 'ar' ? 'ar-EG' : 'en-US',{minimumFractionDigits:2}).format(transaction.amount)}</bdi></dd></div>
+    <div class="row"><dt>${T('pay_currency')}</dt><dd>${T('pay_currency_name')}</dd></div></dl>
     <form id="checkout" autocomplete="off">
-    ${paymera ? `<label id="stored-option" ${savedTestCard ? '' : 'hidden'}><input id="use-saved" type="checkbox" ${savedTestCard ? 'checked' : ''}> ${T('pay_use_saved_card')} •••• 1111</label>
-      <div id="card-entry" ${savedTestCard ? 'hidden' : ''}>
-        <label>${T('cards_num')} <input id="card" inputmode="numeric" dir="ltr" maxlength="19" placeholder="4111 1111 1111 1111"></label>
-        <label>${T('cards_exp')} <input id="expiry" dir="ltr" maxlength="5" placeholder="12/30"></label>
-        <p class="warning">${T('pay_use_test_card')}</p>
-        <label><input id="save-test-card" type="checkbox"> ${T('pay_save_test_card')}</label>
-      </div>` : `<p>${T('pay_sham_preview')}</p>`}
-    <p id="error" class="warning" role="alert"></p>
-    <button type="submit">${T('confirm')}</button><button type="button" id="cancel">${T('cancel')}</button>
+      <div id="card-entry" ${saved ? 'hidden' : ''}>
+        <label>${T('cards_num')} <input id="card" inputmode="numeric" dir="ltr" maxlength="19" placeholder="0000 0000 0000 0000"></label>
+        <p class="muted">${T('pay_use_test_card')}</p>
+        <div class="fields">
+          <label>${T('cards_exp')} <input id="expiry" dir="ltr" inputmode="numeric" maxlength="5" placeholder="MM/YY"></label>
+          <label>${T('pay_cvv')} <input id="cvv" dir="ltr" inputmode="numeric" maxlength="3" placeholder="123"></label>
+        </div>
+        <label class="stored"><input id="save-test-card" type="checkbox"> ${T('pay_save_test_card')}</label>
+      </div>
+      <div id="paymera-otp-step" ${saved ? '' : 'hidden'}>
+        <h2>${T('pay_otp_title')}</h2>
+        <p class="muted otp-prompt">${T('pay_otp_prompt')}</p>
+        ${saved ? `<p class="muted">${T('pay_saved_card')} <bdi>•••• ${transaction.savedSuffix}</bdi></p>` : ''}
+        <input id="paymera-otp" inputmode="numeric" dir="ltr" maxlength="6" placeholder="− − − − − −" aria-label="${T('pay_otp_title')}">
+        <p class="muted">${T('pay_paymera_otp_demo')}</p>
+      </div>
+      <p class="warning" id="error" role="alert"></p>
+      <button id="submit" type="submit"><span class="label">${T(saved ? 'pay_confirm' : 'pay_now')}</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button type="button" id="cancel">${T('cancel')}</button>
     </form>
   </main><script>
-    const data=${JSON.stringify(details).replace(/</g,'\\u003c')};
     const byId=id=>document.getElementById(id);
-    const send=(type,saveCard=false)=>(data.framed?parent:opener)?.postMessage({type,id:data.id,saveCard},'*');
+    const send=(type,saveCard=false)=>parent.postMessage({type,id:${JSON.stringify(transaction.id)},saveCard},'*');
     byId('cancel').onclick=()=>send('zain-payment-cancel');
     document.addEventListener('keydown',event=>{if(event.key==='Escape')send('zain-payment-cancel');});
-    if(data.paymera) byId('use-saved').onchange=event=>{byId('card-entry').hidden=event.target.checked;};
+    const numeric = value => value.replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15)).replace(/\\D/g,'');
+    let needsOtp = ${saved};
+    let saveCard = false;
+    if (needsOtp) byId('paymera-otp').focus();
     byId('checkout').onsubmit=event=>{
       event.preventDefault();
-      if(data.paymera&&!byId('use-saved').checked&&
-        (byId('card').value.replace(/\\D/g,'')!=='4111111111111111'||byId('expiry').value!=='12/30')){
-        byId('error').textContent=data.error;
+      const error = byId('error');
+      error.textContent='';
+      if (!needsOtp) {
+        if (numeric(byId('card').value)!=='4111111111111111'||numeric(byId('expiry').value)!=='1230'||numeric(byId('cvv').value).length!==3) {
+          error.textContent=${JSON.stringify(T('pay_use_test_card')).replace(/</g,'\\u003c')};
+          return;
+        }
+        saveCard = byId('save-test-card').checked;
+        byId('checkout').reset();
+        byId('card-entry').hidden = true;
+        byId('payment-summary').hidden = true;
+        byId('paymera-otp-step').hidden = false;
+        byId('submit').querySelector('.label').textContent = ${JSON.stringify(T('pay_confirm'))};
+        needsOtp = true;
+        send('zain-payment-otp');
+        byId('paymera-otp').focus();
         return;
       }
-      send('zain-payment-confirm',data.paymera&&!byId('use-saved').checked&&byId('save-test-card').checked);
+      if (numeric(byId('paymera-otp').value).length !== 6) {
+        error.textContent=${JSON.stringify(T('pay_otp_invalid'))};
+        return;
+      }
+      if (byId('submit').disabled) return;
+      byId('submit').disabled=true;
+      byId('submit').setAttribute('aria-busy','true');
+      setTimeout(()=>send('zain-payment-confirm',saveCard), matchMedia('(prefers-reduced-motion: reduce)').matches ? 80 : 850);
     };
   <\/script></html>`;
 }
+function setPaymentBusy(button, busy) {
+  button.disabled = busy;
+  button.classList.toggle('activation-pending', busy);
+  button.setAttribute('aria-busy', String(busy));
+  if (busy) button.setAttribute('aria-label', button.dataset.payLabel || T('pay_confirm'));
+  else button.removeAttribute('aria-label');
+  button.innerHTML = busy ? '<span class="activation-dots" aria-hidden="true"><i></i><i></i><i></i></span>'
+    : button.dataset.payLabel || T('pay_confirm');
+}
+function showShamOtp(suffix) {
+  const boxes = [...$('sham-otp').children];
+  clearBoxes(boxes);
+  $('sham-note').textContent = T('pay_sham_note').replace('{number}', '•••• ' + suffix);
+  $('sham-account-step').hidden = true;
+  $('sham-otp-step').hidden = false;
+  $('sham-resend').hidden = false;
+  $('sham-error').textContent = '';
+  $('sham-confirm').dataset.payLabel = T('pay_confirm');
+  setPaymentBusy($('sham-confirm'), false);
+  startShamResend();
+  setTimeout(() => { if (openEl === $('sh-sham-checkout')) boxes[0].focus(); }, 180);
+}
+function startShamResend() {
+  clearInterval(shamResendTimer);
+  const resend = $('sham-resend');
+  const end = Date.now() + 30000;
+  const tick = () => {
+    const seconds = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+    resend.disabled = seconds > 0;
+    resend.textContent = seconds ? T('pay_resend_wait').replace('{seconds}', fmtN(seconds)) : T('pay_resend');
+    if (!seconds) clearInterval(shamResendTimer);
+  };
+  tick();
+  shamResendTimer = setInterval(tick, 1000);
+}
 function startPayment() {
-  if (!S.authed || (pendingPayment?.popup && !pendingPayment.popup.closed)) return;
-  const kind = paymentSegment() === 'bill' && billPayMode === 'account' ? 'account' : paymentSegment();
-  const invoices = kind === 'bill' ? outstandingInvoices().filter(invoice => selectedInvoices.has(invoice.id)) : [];
-  const amount = kind === 'bill' ? invoices.reduce((sum,bill) => sum + bill.amount,0)
-    : kind === 'account' ? Number($('pay-account-amount').value) : S.payAmt;
+  if (!S.authed || pendingPayment) return;
+  const segment = paymentSegment();
+  const quote = segment === 'bill' ? billPaymentQuote(outstandingInvoices()) : {advance:0,invoices:[],amount:S.payAmt};
+  const {advance, invoices, amount} = quote;
+  const kind = segment === 'bill' && !invoices.length && advance > 0 ? 'account' : segment;
   if (!Number.isSafeInteger(amount) || amount <= 0) return;
   const transaction = {
-    id: crypto.randomUUID(), line:currentLineKey(), number:String(S.lines[S.curLine]).replace(/[^\d+ -]/g,''), kind, method:S.method, amount,
+    id: crypto.randomUUID(), line:currentLineKey(), number:String(S.lines[S.curLine]).replace(/[^\d+ -]/g,''),
+    kind, method:S.method, amount, advance, savedSuffix:S.useSavedMethod ? savedPaymentMethods()[S.method] : undefined,
+    owner:normNum(AUTH.number || ''),
     invoices:invoices.map(bill => bill.id), loginAt:mvpSessionLoginAt, date:new Date().toISOString().slice(0,10)
   };
-  if (transaction.method === 'shamcash') {
-    // The external-app handoff is simulated until an authorized merchant checkout is available.
-    const preview = window.open('','_blank');
-    if (preview) {
-      try {
-        preview.document.open();
-        preview.document.write(paymentPreviewDocument(transaction, false));
-        preview.document.close();
-        pendingPayment = {...transaction,popup:preview};
-        return;
-      } catch {
-        preview.close();
-      }
+  setPaymentBusy($('btn-pay'), true);
+  paymentConfirmTimer = setTimeout(() => {
+    if (pendingPayment !== transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt || S.tab !== 'pay' || transaction.line !== currentLineKey()) {
+      if (pendingPayment === transaction) cancelPayment();
+      return;
     }
-  }
+    setPaymentBusy($('btn-pay'), false);
+    if (transaction.method === 'shamcash') {
+      $('sham-account').value = '';
+      $('sham-save').checked = false;
+      $('sham-error').textContent = '';
+      $('sham-account-step').hidden = Boolean(transaction.savedSuffix);
+      $('sham-otp-step').hidden = true;
+      $('sham-resend').hidden = true;
+      $('sham-note').textContent = '';
+      $('sham-confirm').dataset.payLabel = T('pay_next');
+      setPaymentBusy($('sham-confirm'), false);
+      openSheet($('sh-sham-checkout'));
+      if (transaction.savedSuffix) showShamOtp(transaction.savedSuffix);
+      else setTimeout(() => { if (openEl === $('sh-sham-checkout')) $('sham-account').focus(); }, 180);
+      return;
+    }
+    $('sh-provider-checkout').classList.toggle('is-otp', Boolean(transaction.savedSuffix));
+    $('provider-frame').srcdoc = paymentPreviewDocument(transaction);
+    openSheet($('sh-provider-checkout'));
+  }, RM.on ? 60 : 750);
   pendingPayment = transaction;
-  $('checkout-title').textContent = B(METHODS.find(method => method.id === transaction.method).n);
-  const frame = $('provider-frame');
-  frame.title = $('checkout-title').textContent;
-  frame.srcdoc = paymentPreviewDocument(transaction, true);
-  openSheet($('sh-provider-checkout'));
+}
+function cancelPayment() {
+  pendingPayment = null;
+  clearInterval(shamResendTimer);
+  clearTimeout(paymentConfirmTimer);
+  setPaymentBusy($('btn-pay'), false);
+  syncBillPayment();
 }
 window.addEventListener('message', event => {
   const transaction = pendingPayment;
-  if (!transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt || event.data?.id !== transaction.id) return;
-  const framed = !transaction.popup && openEl === $('sh-provider-checkout') && event.source === $('provider-frame').contentWindow && event.origin === 'null';
-  const external = transaction.popup && event.source === transaction.popup && event.origin === location.origin;
-  if (!framed && !external) return;
-  if (!['zain-payment-confirm','zain-payment-cancel'].includes(event.data.type)) return;
-  pendingPayment = null;
-  transaction.popup?.close();
-  if (framed) closeOverlays();
-  if (event.data.type === 'zain-payment-cancel') return;
-  // A stale invoice selection must not create another payment after the invoice was settled.
+  if (!transaction || transaction.method !== 'paymera' || openEl !== $('sh-provider-checkout') ||
+      event.source !== $('provider-frame').contentWindow || event.origin !== 'null' ||
+      event.data?.id !== transaction.id) return;
+  if (event.data.type === 'zain-payment-cancel') closeOverlays();
+  if (event.data.type === 'zain-payment-otp') $('sh-provider-checkout').classList.add('is-otp');
+  if (event.data.type === 'zain-payment-confirm') completePayment(transaction, event.data.saveCard === true ? '1111' : '');
+});
+function completePayment(transaction, savedSuffix = '') {
+  if (pendingPayment !== transaction || !S.authed || transaction.loginAt !== mvpSessionLoginAt) return;
+  closeOverlays();
+  // Ignore a stale confirmation if any selected invoice was already paid.
   const paid = new Set(paymentHistory.filter(entry => entry.line === transaction.line).flatMap(entry => entry.invoices));
   if (transaction.invoices.some(id => paid.has(id))) { impRenderPaySeg(); return; }
-  const {popup,loginAt,number,...entry} = transaction;
+  const {loginAt,number,owner,savedSuffix:usedSavedMethod,shamSuffix,saveSham,...entry} = transaction;
   const receiptEntry = {...entry, paidAt:Date.now()};
   paymentHistory.unshift(receiptEntry);
-  savedTestCard ||= transaction.method === 'paymera' && event.data.saveCard === true;
+  if (/^\d{4}$/.test(savedSuffix)) {
+    paymentMethodsByOwner[owner] = {...savedPaymentMethods(), [transaction.method]:savedSuffix};
+    S.useSavedMethod = true;
+  }
   savePayments();
   if (transaction.line === currentLineKey() && transaction.kind === 'recharge') S.balance += transaction.amount;
   if (transaction.line === currentLineKey()) {
-    selectedInvoices = new Set();
+    excludedInvoices.clear();
     $('pay-account-amount').value = '';
   }
   renderUsageNums();
   impRenderPaySeg();
-  $('payok-d').textContent = T('pay_demo_done') + ' ' + fmtN(transaction.amount) + ' ' + T('syp');
-  $('btn-payok-pdf').onclick = () => downloadReceiptPdf(paymentReceipt(receiptEntry, number));
-  openSheet($('dlg-payok'));
-});
+  showReceipt(paymentReceipt(receiptEntry, number), true);
+}
 
 function fitPaymentReceipt() {
   const receipt = $('dlg-receipt');
@@ -10479,13 +10822,15 @@ function fitPaymentReceipt() {
 }
 window.addEventListener('resize', fitPaymentReceipt);
 window.addEventListener('scroll', fitPaymentReceipt, {passive:true});
-function showReceipt(o) {
-  $('rc-t').textContent = o.title;
+function showReceipt(o, success = false) {
+  $('rc-t').textContent = success ? T('payok_t') : o.title;
+  $('rc-dismiss').setAttribute('aria-label', T('close'));
+  $('rc-amount').textContent = o.amount;
+  const close = $('btn-rc-close');
+  close.dataset.home = String(success);
+  close.textContent = T(success ? 'pay_home' : 'close');
   const body = $('rc-body');
-  const note = document.createElement('p');
-  note.className = 'cap';
-  note.textContent = o.sub || '';
-  body.replaceChildren(note);
+  body.replaceChildren();
   for (const [label, value] of o.rows) {
     const row = document.createElement('div');
     row.className = 'kv';
@@ -10498,9 +10843,7 @@ function showReceipt(o) {
     row.append(key, data);
     body.append(row);
   }
-  body.scrollTop = 0;
-  const chk = $('rc-check');
-  chk.classList.remove('play'); void chk.getBoundingClientRect(); chk.classList.add('play');
+  body.parentElement.scrollTop = 0;
   openSheet($('dlg-receipt'));
   fitPaymentReceipt();
   $('btn-rc-dl').onclick = () => downloadReceiptPdf(o);
@@ -10519,14 +10862,33 @@ function drawReceiptPage(receipt) {
   context.textBaseline = 'top';
   context.fillStyle = '#fff';
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = '#124249';
-  context.fillRect(0, 0, canvas.width, 212);
-  context.fillStyle = '#23aeb7';
-  context.fillRect(0, 212, canvas.width, 8);
+  const surface = context.createLinearGradient(0, 90, 0, 1570);
+  surface.addColorStop(0, '#e3efcf');
+  surface.addColorStop(1, '#c6e7e9');
+  context.fillStyle = surface;
+  context.beginPath();
+  context.roundRect(44, 44, canvas.width - 88, canvas.height - 88, 42);
+  context.fill();
+  const badge = context.createLinearGradient(0, 84, 0, 206);
+  badge.addColorStop(0, '#c4d533');
+  badge.addColorStop(1, '#1ba6b3');
+  context.fillStyle = badge;
+  context.beginPath();
+  context.arc(canvas.width / 2, 145, 61, 0, Math.PI * 2);
+  context.fill();
+  context.strokeStyle = '#fff';
+  context.lineWidth = 9;
+  context.lineCap = context.lineJoin = 'round';
+  context.beginPath();
+  context.moveTo(571, 146);
+  context.lineTo(589, 163);
+  context.lineTo(620, 130);
+  context.stroke();
 
-  function write(text, y, font, color, lineHeight) {
+  function write(text, y, font, color, lineHeight, center = false) {
     const value = String(text ?? '');
     context.font = font;
+    context.textAlign = center ? 'center' : rtl ? 'right' : 'left';
     context.fillStyle = color;
     context.direction = /[\u0600-\u06ff]/.test(value) ? 'rtl' : 'ltr';
     const lines = [];
@@ -10538,20 +10900,20 @@ function drawReceiptPage(receipt) {
     }
     if (line) lines.push(line);
     for (const content of lines) {
-      context.fillText(content, edge, y, width);
+      context.fillText(content, center ? canvas.width / 2 : edge, y, width);
       y += lineHeight;
     }
     return y;
   }
-  write('Zain Syria', 55, '700 31px Zain, Arial, sans-serif', '#dcf8f2', 40);
-  write(receipt.title, 104, '700 54px Zain, Arial, sans-serif', '#fff', 66);
-  let y = write(receipt.sub, 260, '30px Zain, Arial, sans-serif', '#435d61', 42) + 22;
+  const afterTitle = write(receipt.title, 228, '700 49px Zain, Arial, sans-serif', '#153237', 60, true);
+  const afterAmount = write(receipt.amount, afterTitle + 6, '700 62px Zain, Arial, sans-serif', '#153237', 72, true);
+  let y = afterAmount + 35;
   for (const [label, value] of receipt.rows) {
-    y = write(label, y, '28px Zain, Arial, sans-serif', '#435d61', 34);
-    y = write(value, y + 3, '700 36px Zain, Arial, sans-serif', '#153237', 45) + 14;
+    y = write(label, y, '27px Zain, Arial, sans-serif', '#435d61', 31);
+    y = write(value, y + 2, '700 32px Zain, Arial, sans-serif', '#153237', 39) + 10;
     context.fillStyle = '#d5e5e3';
     context.fillRect(margin, y, width, 2);
-    y += 22;
+    y += 14;
   }
   return canvas;
 }
@@ -10792,8 +11154,8 @@ function lineType(ln) { const n = normNum(ln); if (n === '933000000') return T('
 function selectCurrentLine(index) {
   if (!S.lines[index] || index === S.curLine) return;
   S.curLine = index;
-  selectedInvoices = new Set();
-  billPayMode = 'invoices';
+  excludedInvoices.clear();
+  $('btn-bill-expand').setAttribute('aria-expanded','false');
   $('pay-account-amount').value = '';
   saveState();
   window.__ucOnLineChange?.();
@@ -12009,7 +12371,7 @@ function openHomeBundleDetail(b) {
   if (act) act.onclick = () => runBundleActivation(act, () => {
     if (b.ucase && b.insufBal) { openInsuf(); return; }
     if (b.ucase && b.repeatCreates) ucRepeat(b);
-    openBundleActivationSuccess(uBundleName(b));
+    openBundleActivationSuccess();
   });
   /* v88: >4 usage rows -> scrollable frame showing 4 rows + half of the 5th (v87's quarter peek showed only glyph tops under the fade), with a light bottom fade while more content sits below */
   (function () {
